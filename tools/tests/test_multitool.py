@@ -6,6 +6,7 @@ Aufruf aus dem Repo-Wurzelverzeichnis:  python3 -m unittest discover -s tools/te
 Die Adressen dieser Seiten stehen in der App und in App Store Connect. Apple öffnet sie bei der
 Prüfung; eine Seite, die fehlt oder deren Sprachumschalter ins Leere führt, fällt erst dort auf.
 """
+import html
 import os
 import re
 import shutil
@@ -24,6 +25,20 @@ H2 = re.compile(r'<h2>(\d+)\. ')
 
 PRIVACY = {"de": "datenschutz-multitool.html", "en": "en/privacy-multitool.html"}
 
+# Absturzberichte über Apple (Abnahme 29.11.2026): Wortlaut je Sprache und die Erklärungen,
+# die den Unterabschnitt tragen.
+CRASH = {
+    "de": {"titel": "Absturzberichte über Apple (nur wenn du sie mit Entwicklern teilst)",
+           "lit_f": "Art. 6 Abs. 1 lit. f DSGVO", "verweis": "Abschnitt",
+           "rechte": "(Support-Korrespondenz, Website-Logs, Absturzberichte)"},
+    "en": {"titel": "Crash reports via Apple (only if you share them with developers)",
+           "lit_f": "Art. 6(1)(f) GDPR", "verweis": "section",
+           "rechte": "(support correspondence, page logs, crash reports)"},
+}
+CRASH_POLICIES = {"de": [PRIVACY["de"]], "en": [PRIVACY["en"]]}
+H3 = re.compile(r'<h3>2\.(\d+) (.*?)</h3>')
+PARAGRAPH = re.compile(r'<p>.*?</p>', re.S)
+
 
 def read(name):
     with open(os.path.join(REPO, name), encoding="utf-8") as f:
@@ -33,6 +48,13 @@ def read(name):
 def section(text, heading):
     """Der Abschnitt ab `<h2>{heading}</h2>` bis zur nächsten Überschrift zweiter Ordnung."""
     start = text.index(f"<h2>{heading}</h2>")
+    ende = text.find("<h2>", start + 1)
+    return text[start:ende if ende != -1 else len(text)]
+
+
+def numbered_section(text, nummer):
+    """Der Abschnitt ab `<h2>{nummer}. …` bis zur nächsten Überschrift zweiter Ordnung."""
+    start = text.index(f"<h2>{nummer}. ")
     ende = text.find("<h2>", start + 1)
     return text[start:ende if ende != -1 else len(text)]
 
@@ -104,6 +126,54 @@ class TestDatenschutzMultitool(unittest.TestCase):
             text = read(name).lower()
             for falsch in ("kein netzwerk", "keine netzwerk", "no network"):
                 self.assertNotIn(falsch, text, name)
+
+    def test_policies_describe_crash_reports_with_the_objection(self):
+        """Teilen Nutzer Analysedaten mit Entwicklern, stellt Apple dem Anbieter Absturzberichte
+        bereit. Jede Erklärung, die das beschreibt, tut es im letzten Unterabschnitt von
+        Abschnitt 2 mit lit. f als Rechtsgrundlage, nennt diese in Abschnitt 5 und den
+        Widerspruch (Art. 21) in Abschnitt 10; die Klammer der Rechte nennt die Berichte mit."""
+        for lang, namen in CRASH_POLICIES.items():
+            w = CRASH[lang]
+            for name in namen:
+                text = read(name)
+                abschnitt2 = numbered_section(text, 2)
+                unter = H3.findall(abschnitt2)
+                treffer = [int(n) for n, titel in unter if titel == w["titel"]]
+                self.assertEqual(len(treffer), 1, f"{name}: Unterabschnitt „{w['titel']}“ fehlt")
+                nr = treffer[0]
+                self.assertEqual(nr, max(int(n) for n, _ in unter),
+                                 f"{name}: 2.{nr} ist nicht der letzte Unterabschnitt von 2")
+                start = abschnitt2.index(f"<h3>2.{nr} ")
+                ende = abschnitt2.find("<h3>", start + 1)
+                teil = abschnitt2[start:ende if ende != -1 else len(abschnitt2)]
+                self.assertIn(w["lit_f"], teil, name)
+                self.assertIn("Art. 21", teil, name)
+                self.assertIn(f"{w['lit_f']} (siehe Abschnitt 2.{nr})" if lang == "de"
+                              else f"{w['lit_f']} (see section 2.{nr})",
+                              numbered_section(text, 5), f"{name}: Zeile in Abschnitt 5 fehlt")
+                rechte = numbered_section(text, 10)
+                self.assertIn(w["rechte"], rechte, f"{name}: Klammer in Abschnitt 10")
+                widerspruch = [p for p in PARAGRAPH.findall(rechte)
+                               if f"({w['verweis']} 2.{nr})" in p]
+                self.assertEqual(len(widerspruch), 1, f"{name}: Widerspruch in Abschnitt 10 fehlt")
+                self.assertIn("Art. 21", widerspruch[0], name)
+
+    def test_multitool_policy_uses_one_term_for_the_icloud_account(self):
+        """Wie datenschutz.html: „iCloud-Konto“ / „iCloud account“, nicht daneben „Apple-Account“."""
+        for name, wort, fremd in ((PRIVACY["de"], "iCloud-Konto", "Apple-Account"),
+                                  (PRIVACY["en"], "iCloud account", "Apple Account")):
+            text = read(name)
+            self.assertTrue(wort in text, f"{name}: „{wort}“ fehlt")
+            self.assertFalse(fremd in text, f"{name}: „{fremd}“ statt „{wort}“")
+
+    def test_multitool_policy_description_names_what_goes_to_icloud(self):
+        """Teamnamen und Würfeltexte zählen zu den Einstellungen, die über iCloud gehen; die
+        Seitenbeschreibung sagt das, in höchstens 160 Zeichen."""
+        for name, wort in ((PRIVACY["de"], "Teamnamen und Würfeltext"),
+                           (PRIVACY["en"], "team names and dice texts")):
+            desc = re.search(r'<meta name="description" content="([^"]*)">', read(name)).group(1)
+            self.assertLessEqual(len(html.unescape(desc)), 160, name)
+            self.assertIn(wort, desc, name)
 
 
 SUPPORT = {"de": ("support.html", "datenschutz-multitool.html"),
@@ -331,6 +401,17 @@ class TestMultitoolSeite(unittest.TestCase):
                 start = text.index(f'id="{sid}"')
                 teil = text[start:text.index("</section>", start)]
                 self.assertIn(f'href="{href}"', teil, f"{name}#{sid}")
+
+    def test_privacy_section_says_no_analytics_in_the_app(self):
+        """„Keine Analyse“ gilt für die App selbst; Apple stellt bei geteilten Analysedaten
+        Absturzberichte und Nutzungsstatistiken bereit (Datenschutz Multitool, Abschnitt 2.3)."""
+        for name, richtig, zu_knapp in ((MULTITOOL["de"], "keine Analyse in der App", "keine Analyse:"),
+                                        (MULTITOOL["en"], "no analytics in the app", "no analytics:")):
+            text = read(name)
+            start = text.index('id="privacy"')
+            teil = text[start:text.index("</section>", start)]
+            self.assertIn(richtig, teil, name)
+            self.assertFalse(zu_knapp in content(text), f"{name}: „{zu_knapp}“ ohne „in der App“")
 
     def test_multitool_pages_never_claim_no_network(self):
         for name in MULTITOOL.values():
