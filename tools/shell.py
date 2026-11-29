@@ -131,6 +131,7 @@ TWIN = {
     "index.html": "index.html",
     "support.html": "support.html",
     "datenschutz.html": "privacy.html",
+    "datenschutz-multitool.html": "privacy-multitool.html",
     "impressum.html": "imprint.html",
     "nutzungsbedingungen.html": "terms.html",
     "modul-notenverwaltung.html": "module-grades.html",
@@ -168,11 +169,16 @@ MODULES = {
            ("module-documentation.html", "Documentation"), ("module-tasks.html", "Class Tasks")],
 }
 
+# Die App ClassTiles Multitool hat eine eigene Datenschutzerklärung; ihr Eintrag steht direkt
+# hinter der von ClassTiles. Ihre Adresse kommt in die App und nach App Store Connect und darf
+# deshalb nicht wandern.
 LEGAL = {
-    "de": [("datenschutz.html", "Datenschutz"), ("impressum.html", "Impressum"),
+    "de": [("datenschutz.html", "Datenschutz"),
+           ("datenschutz-multitool.html", "Datenschutz Multitool"), ("impressum.html", "Impressum"),
            ("nutzungsbedingungen.html", "Nutzungsbedingungen"), ("support.html", "Support &amp; FAQ")],
-    "en": [("privacy.html", "Privacy"), ("imprint.html", "Legal notice"),
-           ("terms.html", "Terms of use"), ("support.html", "Support &amp; FAQ")],
+    "en": [("privacy.html", "Privacy"), ("privacy-multitool.html", "Privacy (Multitool)"),
+           ("imprint.html", "Legal notice"), ("terms.html", "Terms of use"),
+           ("support.html", "Support &amp; FAQ")],
 }
 
 # Die Handbuchseiten liegen alle in der Wurzel; aus /en/ heraus brauchen sie deshalb „../".
