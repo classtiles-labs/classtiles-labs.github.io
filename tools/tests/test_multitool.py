@@ -26,7 +26,7 @@ H2 = re.compile(r'<h2>(\d+)\. ')
 PRIVACY = {"de": "datenschutz-multitool.html", "en": "en/privacy-multitool.html"}
 
 # Absturzberichte über Apple (Abnahme 29.11.2026): Wortlaut je Sprache und die Erklärungen,
-# die den Unterabschnitt tragen.
+# die den Unterabschnitt tragen: beide Apps, denn Apple stellt die Berichte für beide bereit.
 CRASH = {
     "de": {"titel": "Absturzberichte über Apple (nur wenn du sie mit Entwicklern teilst)",
            "lit_f": "Art. 6 Abs. 1 lit. f DSGVO", "verweis": "Abschnitt",
@@ -35,7 +35,7 @@ CRASH = {
            "lit_f": "Art. 6(1)(f) GDPR", "verweis": "section",
            "rechte": "(support correspondence, page logs, crash reports)"},
 }
-CRASH_POLICIES = {"de": [PRIVACY["de"]], "en": [PRIVACY["en"]]}
+CRASH_POLICIES = {"de": [PRIVACY["de"], "datenschutz.html"], "en": [PRIVACY["en"], "en/privacy.html"]}
 H3 = re.compile(r'<h3>2\.(\d+) (.*?)</h3>')
 PARAGRAPH = re.compile(r'<p>.*?</p>', re.S)
 
@@ -137,6 +137,9 @@ class TestDatenschutzMultitool(unittest.TestCase):
             for name in namen:
                 text = read(name)
                 abschnitt2 = numbered_section(text, 2)
+                kontexte = ("in drei eng umgrenzten Kontexten" if lang == "de"
+                            else "in three narrowly defined contexts")
+                self.assertTrue(kontexte in abschnitt2, f"{name}: „{kontexte}“ fehlt in Abschnitt 2")
                 unter = H3.findall(abschnitt2)
                 treffer = [int(n) for n, titel in unter if titel == w["titel"]]
                 self.assertEqual(len(treffer), 1, f"{name}: Unterabschnitt „{w['titel']}“ fehlt")
@@ -157,6 +160,17 @@ class TestDatenschutzMultitool(unittest.TestCase):
                                if f"({w['verweis']} 2.{nr})" in p]
                 self.assertEqual(len(widerspruch), 1, f"{name}: Widerspruch in Abschnitt 10 fehlt")
                 self.assertIn("Art. 21", widerspruch[0], name)
+
+    def test_multitool_policy_refers_to_the_website_sections_of_datenschutz(self):
+        """Abschnitt 2.2 der Multitool-Erklärung verweist für die Website auf die Abschnitte 2.2
+        bis 2.5 von datenschutz.html. Neue Unterabschnitte dort kommen dahinter."""
+        for name, ziel, verweis in ((PRIVACY["de"], "datenschutz.html", "Abschnitte 2.2 bis 2.5"),
+                                    (PRIVACY["en"], "en/privacy.html", "sections 2.2 to 2.5")):
+            self.assertIn(verweis, numbered_section(read(name), 2), name)
+            titel = dict(H3.findall(numbered_section(read(ziel), 2)))
+            for nr, wort in (("2", "GitHub Pages"), ("3", "Cloudflare"), ("4", "Instagram"),
+                             ("5", "KI-Kurs" if ziel == "datenschutz.html" else "AI course")):
+                self.assertIn(wort, titel.get(nr, ""), f"{ziel}: 2.{nr} ist nicht {wort}")
 
     def test_multitool_policy_uses_one_term_for_the_icloud_account(self):
         """Wie datenschutz.html: „iCloud-Konto“ / „iCloud account“, nicht daneben „Apple-Account“."""
