@@ -166,6 +166,9 @@ class TestDatenschutzMultitool(unittest.TestCase):
                 kontexte = ("in drei eng umgrenzten Kontexten" if lang == "de"
                             else "in three narrowly defined contexts")
                 self.assertTrue(kontexte in abschnitt2, f"{name}: „{kontexte}“ fehlt in Abschnitt 2")
+                ueberschrift = abschnitt2[:abschnitt2.index("</h2>")]
+                wort = "Absturzberichte)" if lang == "de" else "crash reports)"
+                self.assertTrue(wort in ueberschrift, f"{name}: Überschrift von 2 ohne „{wort}“")
                 unter = H3.findall(abschnitt2)
                 treffer = [int(n) for n, titel in unter if titel == w["titel"]]
                 self.assertEqual(len(treffer), 1, f"{name}: Unterabschnitt „{w['titel']}“ fehlt")
