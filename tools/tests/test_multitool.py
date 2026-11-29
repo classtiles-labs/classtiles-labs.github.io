@@ -6,6 +6,7 @@ Aufruf aus dem Repo-Wurzelverzeichnis:  python3 -m unittest discover -s tools/te
 Die Adressen dieser Seiten stehen in der App und in App Store Connect. Apple öffnet sie bei der
 Prüfung; eine Seite, die fehlt oder deren Sprachumschalter ins Leere führt, fällt erst dort auf.
 """
+import datetime
 import html
 import os
 import re
@@ -50,6 +51,33 @@ def section(text, heading):
     start = text.index(f"<h2>{heading}</h2>")
     ende = text.find("<h2>", start + 1)
     return text[start:ende if ende != -1 else len(text)]
+
+
+def tracked_html():
+    """Alle versionierten HTML-Dateien, auch Fragmente und Beispieldateien unter `inhalt/` und
+    `assets/`, nicht nur die Seiten der Shell. Ohne git: alle HTML-Dateien außerhalb von .git."""
+    r = subprocess.run(["git", "-C", REPO, "ls-files", "-z", "*.html"], capture_output=True, text=True)
+    if r.returncode == 0 and r.stdout:
+        namen = [n for n in r.stdout.split("\0") if n]
+    else:
+        namen = []
+        for ordner, unter, dateien in os.walk(REPO):
+            unter[:] = [u for u in unter if u != ".git"]
+            namen += [os.path.relpath(os.path.join(ordner, d), REPO) for d in dateien if d.endswith(".html")]
+    return sorted(n for n in namen if os.path.exists(os.path.join(REPO, n)))
+
+
+MONATE = ["January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December"]
+
+
+def as_date(text):
+    """„29.11.2026“ oder „29 November 2026“ als Datum."""
+    m = re.fullmatch(r'(\d\d)\.(\d\d)\.(\d{4})', text)
+    if m:
+        return datetime.date(int(m[3]), int(m[2]), int(m[1]))
+    tag, monat, jahr = text.split()
+    return datetime.date(int(jahr), MONATE.index(monat) + 1, int(tag))
 
 
 def numbered_section(text, nummer):
@@ -105,15 +133,19 @@ class TestDatenschutzMultitool(unittest.TestCase):
     def test_no_page_carries_a_date_placeholder(self):
         """„Stand TT.MM.JJJJ“ stand bis zur Freigabe in der Multitool-Erklärung. Auf keiner Seite
         darf ein solcher Platzhalter live gehen."""
-        for name in shell.pages(REPO):
+        namen = tracked_html()
+        self.assertGreater(len(namen), len(shell.pages(REPO)), "nicht mehr als die Shell-Seiten")
+        for name in namen:
             text = read(name)
             for platzhalter in ("TT.MM.JJJJ", "DD Month YYYY"):
                 self.assertFalse(platzhalter in text, f"{name}: Platzhalter „{platzhalter}“")
 
     def test_privacy_pages_carry_one_date_in_title_and_header(self):
         """Das Datum unter der Überschrift und in der Kopfzeile ist dasselbe, in allen vier
-        Erklärungen (DE im Format 29.11.2026, EN im Format 29 November 2026)."""
+        Erklärungen (DE im Format 29.11.2026, EN im Format 29 November 2026), und jede deutsche
+        Erklärung trägt dasselbe Datum wie ihre englische Fassung."""
         de, en = r'\d\d\.\d\d\.\d{4}', r'\d{1,2} [A-Z][a-z]+ \d{4}'
+        daten = {}
         for name, titel, kopf, form in (
                 (PRIVACY["de"], r'ClassTiles Multitool · Stand ([^<]+)</p>',
                  r'<strong>Stand:</strong> ([^·]+) ·', de),
@@ -127,6 +159,9 @@ class TestDatenschutzMultitool(unittest.TestCase):
             datum = re.search(titel, text).group(1).strip()
             self.assertRegex(datum, f"^{form}$", name)
             self.assertEqual(re.search(kopf, text).group(1).strip(), datum, name)
+            daten[name] = as_date(datum)
+        for deutsch, englisch in ((PRIVACY["de"], PRIVACY["en"]), ("datenschutz.html", "en/privacy.html")):
+            self.assertEqual(daten[deutsch], daten[englisch], f"{deutsch} und {englisch}: anderes Datum")
 
     def test_privacy_pages_have_the_same_twelve_sections(self):
         """Die Gliederung der bestehenden Erklärung (Abschnitte 1 bis 12), in beiden Sprachen."""
@@ -163,9 +198,10 @@ class TestDatenschutzMultitool(unittest.TestCase):
             for name in namen:
                 text = read(name)
                 abschnitt2 = numbered_section(text, 2)
-                kontexte = ("in drei eng umgrenzten Kontexten" if lang == "de"
-                            else "in three narrowly defined contexts")
-                self.assertTrue(kontexte in abschnitt2, f"{name}: „{kontexte}“ fehlt in Abschnitt 2")
+                einleitung = PARAGRAPH.search(abschnitt2).group(0)
+                for wort in (("in drei eng umgrenzten Kontexten", "Absturzberichte") if lang == "de"
+                             else ("in three narrowly defined contexts", "crash reports")):
+                    self.assertTrue(wort in einleitung, f"{name}: „{wort}“ fehlt in der Einleitung von 2")
                 ueberschrift = abschnitt2[:abschnitt2.index("</h2>")]
                 wort = "Absturzberichte)" if lang == "de" else "crash reports)"
                 self.assertTrue(wort in ueberschrift, f"{name}: Überschrift von 2 ohne „{wort}“")
