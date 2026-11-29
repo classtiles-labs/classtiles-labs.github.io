@@ -445,3 +445,91 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
 .hblinks .btn{padding:9px 15px;font-size:.88rem}
 .soon-tile{opacity:.62}
 .soon-tile em{color:var(--ink-3)}
+
+/* Multitool-Seite */
+/* Werkzeugfarben aus der App (Assets.xcassets: Field…, ToolTint…; hell und dunkel). Das Feld
+   trägt Chips und Akzente, die Tönung die Fläche des Abschnitts. Auf dem Feld steht helles
+   Papier in beiden Modi (--mt-paper): --paper selbst wird im dunklen Modus fast schwarz und
+   hielte auf den dunklen Feldern kein AA. Elternbriefe haben in der App kein Feld und tragen
+   Navy; Navy wird im dunklen Modus hell, die Schrift darauf deshalb dunkel (--paper). */
+:root{
+  --mt-paper:#faf7f2;
+  --mt-noise-light:#ae4836; --mt-noise-light-tint:#f5e9e6;
+  --mt-noise-game:#13746b; --mt-noise-game-tint:#e3f0ee;
+  --mt-dice:#2f5d50; --mt-dice-tint:#f6eedf;
+  --mt-class-points:#775ba6; --mt-class-points-tint:#eee9f2;
+  --mt-countdown:#46679a; --mt-countdown-tint:#e9eef5;
+  --mt-student-picker:#9b4f70; --mt-student-picker-tint:#f4e8ed;
+  --mt-parent-letters:var(--navy); --mt-parent-letters-tint:#ebf1ec;
+}
+/* Je Werkzeug: Feld (--c), Tönung (--t), Schrift auf dem Feld (--on). Beamer und
+   ClassTiles-Familie sind kein Werkzeug und tragen die Farbe der Marke. */
+.t-noise-light{--c:var(--mt-noise-light);--t:var(--mt-noise-light-tint);--on:var(--mt-paper)}
+.t-noise-game{--c:var(--mt-noise-game);--t:var(--mt-noise-game-tint);--on:var(--mt-paper)}
+.t-dice{--c:var(--mt-dice);--t:var(--mt-dice-tint);--on:var(--mt-paper)}
+.t-class-points{--c:var(--mt-class-points);--t:var(--mt-class-points-tint);--on:var(--mt-paper)}
+.t-countdown{--c:var(--mt-countdown);--t:var(--mt-countdown-tint);--on:var(--mt-paper)}
+.t-student-picker{--c:var(--mt-student-picker);--t:var(--mt-student-picker-tint);--on:var(--mt-paper)}
+.t-parent-letters{--c:var(--mt-parent-letters);--t:var(--mt-parent-letters-tint);--on:var(--paper)}
+.t-navy{--c:var(--navy);--t:var(--navy-soft)}
+
+.mt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.mt-chips a{padding:8px 15px;border-radius:999px;font-size:.88rem;font-weight:600;
+  text-decoration:none;background:var(--c);color:var(--on);transition:box-shadow .2s}
+.mt-chips a:hover{box-shadow:var(--sh-2)}
+.mt-chips a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* Ein Werkzeug je Abschnitt: Text und Bild nebeneinander, das Bild wechselt die Seite. */
+.mt-tool{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+  padding:48px 52px;margin:0 0 22px;border-radius:var(--r);background:var(--t);
+  scroll-margin-top:88px}
+.mt-tool:nth-of-type(even) .mt-pic{order:-1}
+.mt-label{margin:0 0 10px;font-size:.78rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--c)}
+.mt-tool h2{margin:0 0 12px;font-size:2rem;line-height:1.15;letter-spacing:-.025em;
+  text-wrap:balance}
+.mt-tool p{margin:0 0 12px;color:var(--ink-2)}
+.mt-tool ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.mt-tool li{position:relative;padding-left:24px;color:var(--ink-2)}
+.mt-tool li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;
+  border-radius:2px;background:var(--c)}
+.mt-tool b{color:var(--ink);font-weight:600}
+.mt-tool p a,.mt-privacy p a{color:var(--navy);text-underline-offset:2px}
+
+/* Bilder aus der App im Geräterahmen der Startseite (.device, .screen). */
+.mt-pic{margin:0;width:100%}
+.mt-tool .mt-pic{max-width:380px;justify-self:center}
+.mt-tool .mt-phone{max-width:250px}
+.mt-phone .device{border-radius:36px;padding:8px}
+.mt-phone .screen{border-radius:29px}
+.mt-pic figcaption{margin-top:14px;color:var(--ink-2);text-align:center}
+
+.mt-privacy{padding:40px 0 48px;scroll-margin-top:88px}
+.mt-privacy .box{margin-top:0}
+
+/* Hinweis auf der Startseite */
+.mt-teaser{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.mt-teaser .head{margin:0}
+
+/* Dunkler Modus. Steht hinter den Regeln oben, sonst überschriebe .mt-label (gleiche
+   Spezifität) die graue Schrift wieder. */
+@media (prefers-color-scheme: dark){
+  :root{
+    --mt-noise-light:#8e3b2c; --mt-noise-light-tint:#352624;
+    --mt-noise-game:#0d514b; --mt-noise-game-tint:#22302e;
+    --mt-dice:#214239; --mt-dice-tint:#332c20;
+    --mt-class-points:#644c8c; --mt-class-points-tint:#2d2633;
+    --mt-countdown:#39547e; --mt-countdown-tint:#232b38;
+    --mt-student-picker:#80415d; --mt-student-picker-tint:#33252c;
+    --mt-parent-letters-tint:#253129;
+  }
+  /* Das Feld auf der dunklen Tönung hielte kein AA: Der Name des Abschnitts wird grau. */
+  .mt-label{color:var(--ink-2)}
+}
+
+@media (max-width:920px){
+  .mt-tool{grid-template-columns:1fr;gap:28px;padding:30px 22px}
+  .mt-tool:nth-of-type(even) .mt-pic{order:0}
+  .mt-tool h2{font-size:1.6rem}
+  .mt-teaser{grid-template-columns:1fr;gap:28px}
+}

@@ -211,6 +211,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://classtiles.de/modul-planung.html" />
   </url>
   <url>
+    <loc>https://classtiles.de/multitool.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://classtiles.de/multitool.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://classtiles.de/en/multitool.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://classtiles.de/multitool.html" />
+  </url>
+  <url>
     <loc>https://classtiles.de/notenschluessel-rechner.html</loc>
   </url>
   <url>
@@ -287,6 +293,12 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://classtiles.de/modul-klassengeschaefte.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://classtiles.de/en/module-tasks.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://classtiles.de/modul-klassengeschaefte.html" />
+  </url>
+  <url>
+    <loc>https://classtiles.de/en/multitool.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://classtiles.de/multitool.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://classtiles.de/en/multitool.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://classtiles.de/multitool.html" />
   </url>
   <url>
     <loc>https://classtiles.de/en/privacy-multitool.html</loc>

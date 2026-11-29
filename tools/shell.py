@@ -63,11 +63,14 @@ def pages(root):
 # eine englische in /en/ — beide verlinken „ihre" Dateien ohne Präfix.
 NAV = {
     # „Preise" steht nur in der deutschen Leiste: Die Seite gibt es nur auf Deutsch, weil sie
-    # einen Euro-Preis nennt. Die englische Leiste bleibt bei vier Einträgen.
-    "de": [("index.html#module", "Module"), ("handbuecher.html", "Handbücher"),
+    # einen Euro-Preis nennt. Die englische Leiste hat deshalb einen Eintrag weniger.
+    # „Multitool" ist die zweite App; ihr Reiter steht direkt hinter den Modulen von ClassTiles.
+    "de": [("index.html#module", "Module"), ("multitool.html", "Multitool"),
+           ("handbuecher.html", "Handbücher"),
            ("digitalisierung-ki.html", "Digitalisierung &amp; KI"), ("preise.html", "Preise"),
            ("support.html", "Support")],
-    "en": [("index.html#module", "Modules"), ("manuals.html", "Manuals"),
+    "en": [("index.html#module", "Modules"), ("multitool.html", "Multitool"),
+           ("manuals.html", "Manuals"),
            ("digitalisation-ai.html", "Digitalisation &amp; AI"), ("support.html", "Support")],
 }
 
@@ -76,6 +79,8 @@ NAV = {
 ACTIVE = {
     "support.html": "support.html",
     "en/support.html": "support.html",
+    "multitool.html": "multitool.html",
+    "en/multitool.html": "multitool.html",
 }
 for _f in ("index.html", "modul-notenverwaltung.html", "modul-kalender.html", "modul-planung.html",
            "modul-gruppen.html", "modul-dokumentation.html", "modul-klassengeschaefte.html"):
@@ -130,6 +135,7 @@ for _f in KI_SEITEN:
 TWIN = {
     "index.html": "index.html",
     "support.html": "support.html",
+    "multitool.html": "multitool.html",
     "datenschutz.html": "privacy.html",
     "datenschutz-multitool.html": "privacy-multitool.html",
     "impressum.html": "imprint.html",
@@ -143,7 +149,8 @@ TWIN = {
     "handbuecher.html": "manuals.html",
     "digitalisierung-ki.html": "digitalisation-ai.html",
 }
-TWIN.update({v: k for k, v in TWIN.items() if k not in ("index.html", "support.html")})
+TWIN.update({v: k for k, v in TWIN.items()
+             if k not in ("index.html", "support.html", "multitool.html")})
 
 # Die Handbücher selbst gibt es nur auf Deutsch; die englische Fassung ist die Hinweisseite.
 TWIN["handbuch-notenverwaltung.html"] = "manuals.html"
