@@ -102,6 +102,32 @@ class TestDatenschutzMultitool(unittest.TestCase):
         self.assertIn("<strong>Last updated:</strong>", en)
         self.assertIn("<strong>App version:</strong> v1.0 and later", en)
 
+    def test_no_page_carries_a_date_placeholder(self):
+        """„Stand TT.MM.JJJJ“ stand bis zur Freigabe in der Multitool-Erklärung. Auf keiner Seite
+        darf ein solcher Platzhalter live gehen."""
+        for name in shell.pages(REPO):
+            text = read(name)
+            for platzhalter in ("TT.MM.JJJJ", "DD Month YYYY"):
+                self.assertFalse(platzhalter in text, f"{name}: Platzhalter „{platzhalter}“")
+
+    def test_privacy_pages_carry_one_date_in_title_and_header(self):
+        """Das Datum unter der Überschrift und in der Kopfzeile ist dasselbe, in allen vier
+        Erklärungen (DE im Format 29.11.2026, EN im Format 29 November 2026)."""
+        de, en = r'\d\d\.\d\d\.\d{4}', r'\d{1,2} [A-Z][a-z]+ \d{4}'
+        for name, titel, kopf, form in (
+                (PRIVACY["de"], r'ClassTiles Multitool · Stand ([^<]+)</p>',
+                 r'<strong>Stand:</strong> ([^·]+) ·', de),
+                ("datenschutz.html", r'ClassTiles · Stand ([^<]+)</p>',
+                 r'<strong>Stand:</strong> ([^·]+) ·', de),
+                (PRIVACY["en"], r'ClassTiles Multitool · ([^<]+)</p>',
+                 r'<strong>Last updated:</strong> ([^·]+) ·', en),
+                ("en/privacy.html", r'ClassTiles · ([^<]+)</p>',
+                 r'<strong>Last updated:</strong> ([^·]+) ·', en)):
+            text = read(name)
+            datum = re.search(titel, text).group(1).strip()
+            self.assertRegex(datum, f"^{form}$", name)
+            self.assertEqual(re.search(kopf, text).group(1).strip(), datum, name)
+
     def test_privacy_pages_have_the_same_twelve_sections(self):
         """Die Gliederung der bestehenden Erklärung (Abschnitte 1 bis 12), in beiden Sprachen."""
         for name in PRIVACY.values():
