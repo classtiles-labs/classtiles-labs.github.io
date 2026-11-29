@@ -103,5 +103,35 @@ class TestDatenschutzMultitool(unittest.TestCase):
                 self.assertNotIn(falsch, text, name)
 
 
+SUPPORT = {"de": ("support.html", "datenschutz-multitool.html"),
+           "en": ("en/support.html", "privacy-multitool.html")}
+
+
+def support_slice(name):
+    text = read(name)
+    start = text.index('id="multitool"')
+    return text[start:text.index("<h2", start)]
+
+
+class TestSupportMultitool(unittest.TestCase):
+    def test_support_has_the_multitool_anchor(self):
+        """App Store Connect verweist auf support.html#multitool (und en/support.html#multitool)."""
+        for name, _ in SUPPORT.values():
+            self.assertEqual(read(name).count('id="multitool"'), 1, name)
+
+    def test_multitool_support_section_is_complete(self):
+        for name, privacy in SUPPORT.values():
+            teil = support_slice(name)
+            self.assertIn(teil.count("<details>"), (5, 6), name)
+            self.assertIn(f'href="{privacy}"', teil, name)
+            self.assertIn('href="mailto:classtiles@icloud.com"', teil, name)
+
+    def test_multitool_support_never_claims_no_network(self):
+        for name, _ in SUPPORT.values():
+            teil = support_slice(name).lower()
+            for falsch in ("kein netzwerk", "keine netzwerk", "no network"):
+                self.assertNotIn(falsch, teil, name)
+
+
 if __name__ == "__main__":
     unittest.main()
