@@ -479,5 +479,24 @@ class TestMultitoolSeite(unittest.TestCase):
                 self.assertIn(f"/dashboard-{lang}-", v, name)
 
 
+class TestMultitoolVorschaubild(unittest.TestCase):
+    def test_multitool_pages_share_their_own_preview(self):
+        og = lambda t, prop: re.search(rf'<meta property="{prop}" content="([^"]*)"', t).group(1)
+        for name, bild in shell.OG_BILD_SEITE.items():
+            t = read(name)
+            self.assertTrue(og(t, "og:image").endswith("/" + bild), name)
+            self.assertIn("multitool", bild)
+            self.assertEqual(re.search(r'<meta name="twitter:image" content="([^"]*)"', t).group(1),
+                             og(t, "og:image"), name)
+            self.assertEqual(og(t, "og:image:alt"), shell.OG_ALT_SEITE[name], name)
+        self.assertEqual(shell.OG_ALT_SEITE["multitool.html"],
+                         "ClassTiles Multitool — sieben Werkzeuge für den Unterricht, für iPad und iPhone")
+        self.assertEqual(shell.OG_ALT_SEITE["en/multitool.html"],
+                         "ClassTiles Multitool — seven classroom tools for iPad and iPhone")
+        index = read("index.html")
+        self.assertTrue(og(index, "og:image").endswith("/" + shell.OG_BILD["de"]))
+        self.assertEqual(og(index, "og:image:alt"), shell.OG_ALT["de"])
+
+
 if __name__ == "__main__":
     unittest.main()

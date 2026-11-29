@@ -283,7 +283,7 @@ class TestStrukturierteDaten(unittest.TestCase):
 class TestVorschaubild(unittest.TestCase):
     def test_bilder_liegen_vor_und_haben_die_angesagte_groesse(self):
         from PIL import Image
-        for lang, rel in shell.OG_BILD.items():
+        for rel in [*shell.OG_BILD.values(), *shell.OG_BILD_SEITE.values()]:
             pfad = os.path.join(REPO, rel)
             self.assertTrue(os.path.exists(pfad), f"{rel} fehlt — python3 tools/pages/og_image.py")
             with Image.open(pfad) as bild:

@@ -30,6 +30,14 @@ OG_ALT = {
     "de": "ClassTiles — Notenverwaltung für Lehrkräfte, auf iPad, iPhone und Mac",
     "en": "ClassTiles — grade management for teachers, on iPad, iPhone and Mac",
 }
+# Einzelne Seiten mit eigenem Vorschaubild und Alt-Text (Schlüssel: Seitenpfad). Alle anderen
+# Seiten nehmen OG_BILD / OG_ALT ihrer Sprache.
+OG_BILD_SEITE = {"multitool.html": "assets/og-multitool-de.png",
+                 "en/multitool.html": "assets/og-multitool-en.png"}
+OG_ALT_SEITE = {
+    "multitool.html": "ClassTiles Multitool — sieben Werkzeuge für den Unterricht, für iPad und iPhone",
+    "en/multitool.html": "ClassTiles Multitool — seven classroom tools for iPad and iPhone",
+}
 OG_LOCALE = {"de": "de_DE", "en": "en_US"}
 
 # Erster Eintrag im Navigationspfad (Brotkrumen).
@@ -366,7 +374,7 @@ def meta_block(path, title, desc, text=""):
     """
     lang = lang_of(path)
     url = canonical_of(path)
-    bild = f"{SITE}/{OG_BILD[lang]}"
+    bild = f"{SITE}/{OG_BILD_SEITE.get(path, OG_BILD[lang])}"
     zeilen = [f'<link rel="canonical" href="{url}">']
 
     # hreflang nur für echte Paare, und immer mit Selbstverweis: Google wertet eine Sprachgruppe
@@ -379,7 +387,7 @@ def meta_block(path, title, desc, text=""):
                    # Maßgeblich ist die deutsche Fassung — sie bekommt den Vorgabeplatz.
                    f'<link rel="alternate" hreflang="x-default" href="{canonical_of(de)}">']
 
-    alt = html.escape(OG_ALT[lang], quote=True)
+    alt = html.escape(OG_ALT_SEITE.get(path, OG_ALT[lang]), quote=True)
     zeilen += [
         f'<meta property="og:type" content="website">',
         f'<meta property="og:site_name" content="ClassTiles">',
