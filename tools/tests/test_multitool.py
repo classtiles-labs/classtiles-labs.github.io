@@ -129,6 +129,14 @@ class TestSupportMultitool(unittest.TestCase):
             self.assertIn(f'href="{privacy}"', teil, name)
             self.assertIn('href="mailto:classtiles@icloud.com"', teil, name)
 
+    def test_support_anchor_clears_the_sticky_bar(self):
+        """support.html#multitool ist die Support-Adresse in App Store Connect. Ab 921 px klebt
+        die Leiste (68 px) oben; ohne Abstand landete die Überschrift nach dem Sprung unter ihr.
+        Derselbe Abstand wie bei den Werkzeugabschnitten der Multitool-Seite."""
+        mt, _ = multitool_css()
+        self.assertEqual(rule(mt, "#multitool").get("scroll-margin-top"),
+                         rule(mt, ".mt-tool").get("scroll-margin-top"))
+
     def test_multitool_support_never_claims_no_network(self):
         for name, _ in SUPPORT.values():
             teil = support_slice(name).lower()
