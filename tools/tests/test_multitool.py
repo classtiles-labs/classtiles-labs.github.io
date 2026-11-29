@@ -82,6 +82,18 @@ class TestDatenschutzMultitool(unittest.TestCase):
         for name in PRIVACY.values():
             self.assertEqual([int(n) for n in H2.findall(read(name))], list(range(1, 13)), name)
 
+    def test_privacy_pages_offer_consent_withdrawal_only_for_consent_based_processing(self):
+        """Ein Widerruf nach Art. 7 Abs. 3 setzt eine Verarbeitung auf Grundlage einer
+        Einwilligung (Art. 6 Abs. 1 lit. a) voraus. Die Absturzberichte beruhen beim Anbieter auf
+        lit. f; die Zustimmung in iOS gibt man Apple. Dagegen hilft der Widerspruch (Art. 21)."""
+        for name, widerruf, einwilligung in ((PRIVACY["de"], "Art. 7 Abs. 3", "Art. 6 Abs. 1 lit. a"),
+                                             (PRIVACY["en"], "Art. 7(3)", "Art. 6(1)(a)")):
+            text = read(name)
+            if widerruf in text:
+                self.assertTrue(einwilligung in text,
+                                f"{name}: nennt einen Widerruf ({widerruf}), aber keine "
+                                f"Verarbeitung auf Grundlage einer Einwilligung ({einwilligung})")
+
     def test_privacy_pages_never_claim_no_network(self):
         """Die App öffnet Apples Store-Ansicht; „kein Netzwerk" wäre falsch. Richtig ist: Die App
         schickt dem Anbieter nichts."""
