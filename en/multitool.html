@@ -328,6 +328,9 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
 .rev.pre{opacity:0;transform:translateY(14px)}
 
 @media (max-width:920px){
+  /* Hier bricht die Leiste in mehrere Zeilen um (auf dem Handy über 200 px). Fest am oberen
+     Rand verdeckte sie nach jedem Sprung auf einen Anker den Anfang des Abschnitts. */
+  .bar{position:static}
   .hero{grid-template-columns:1fr;gap:34px;padding:44px 0 36px}
   h1{font-size:2.4rem}
   .mhero h1{font-size:2rem}
@@ -698,8 +701,8 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
         <h2>Quiet fills the star jar</h2>
         <p>While the class stays quiet, the time to the next star runs; when it is up, a star drops into the jar. If it gets too loud, the time starts over. The stars in the jar stay.</p>
         <ul>
-          <li>You set the <b>time per star</b> and the <b>quiet threshold</b> yourself.</li>
-          <li>With a <b>goal</b>, the game ends at a fixed number of stars, with “Goal reached!”. Without one, it keeps counting.</li>
+          <li>You set the <b>“Time per star”</b> and the <b>“Quiet threshold”</b> yourself.</li>
+          <li>With <b>“Goal enabled”</b> switched on, the game ends at a fixed number of stars, with “Goal reached!”. Otherwise it keeps counting.</li>
           <li>As with the Noise Traffic Light, the microphone only measures the noise level.</li>
         </ul>
       </div>
@@ -722,7 +725,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
         <h2>Roll dice in 3D, with sides of your own</h2>
         <p>Up to six dice roll across the table. Tap the button or shake the device, and the app shows the result, with the sum for pips.</p>
         <ul>
-          <li><b>Your own sides:</b> pips, a short text (up to 16 characters) or a photo.</li>
+          <li>Each side shows pips, a short text (up to 16 characters) or a photo.</li>
           <li><b>Dice size</b> Normal or Large, plus a colour for the table.</li>
           <li>Tapping a die opens it for editing.</li>
         </ul>
@@ -771,8 +774,8 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
         <p>A ring shows how much time is left; at the end a sound plays. The countdown keeps running when you open another tool: you see the remaining time at the top right, and on the projector it sits in the corner.</p>
         <ul>
           <li><b>2, 5 and 10 minutes</b> are preset; add your own lengths from 1 to 180 minutes.</li>
-          <li>As a <b>stopwatch</b> it measures how long something takes.</li>
-          <li>When the device is locked, a <b>notification</b> says “Time's up!”, if you allow notifications.</li>
+          <li>In <b>“Stopwatch”</b> mode it measures how long something takes.</li>
+          <li>When the device is locked, a notification says “Time's up!”, if you allow notifications.</li>
         </ul>
       </div>
       <figure class="mt-pic">
@@ -795,7 +798,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
         <p>Set up your classes once, then the app draws a name when you tap the button or shake the device. With “No repeats” every student gets one turn, then you start a new round.</p>
         <ul>
           <li>Two ways to draw: <b>No repeats</b> or <b>Random</b>.</li>
-          <li><b>Type or paste</b> names, or load them from a <b>CSV or text file</b>.</li>
+          <li>Type or paste names, or load them from a <b>CSV or text file</b>.</li>
           <li>The names stay <b>on your device</b> and are never synced through iCloud.</li>
         </ul>
       </div>
@@ -819,8 +822,8 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
         <p>Choose a finished letter as a PDF, for example exported from Word or Pages, and put fields such as name, class and date where they belong. The app then creates a letter of its own for every student in the class.</p>
         <ul>
           <li>With a <b>GiroCode</b> if you like: a QR code with the bank details for the parents' banking app.</li>
-          <li><b>One PDF for All</b> for printing, or <b>One PDF per Student</b> for sending.</li>
-          <li>You pass the letters on through the <b>share sheet</b>. When you close “Create Letters”, the app deletes them again.</li>
+          <li><b>“One PDF for All”</b> for printing, or <b>“One PDF per Student”</b> for sending.</li>
+          <li>You pass the letters on with <b>“Share or Save”</b>. When you close “Create Letters”, the app deletes them again.</li>
         </ul>
       </div>
       <figure class="mt-pic">
@@ -843,8 +846,8 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
         <p>Connect a projector with a USB-C or HDMI adapter or with AirPlay. It then shows the student view of the tool, while you keep operating it on your iPad or iPhone. How to connect is explained in <a href="support.html#multitool">Support</a>.</p>
         <ul>
           <li>Noise Traffic Light, Noise Game, Dice, Class Points, Countdown and Random Student run on the projector. Settings, class lists and Parent Letters are not shown there.</li>
-          <li>The <b>Projector button</b> at the top left switches between the tool and a black screen.</li>
-          <li>In Settings you choose <b>light or dark</b> for the projector, and whether it shows first names or full names.</li>
+          <li>The <b>“Projector”</b> button at the top left switches between the tool and a black screen.</li>
+          <li>In Settings under “Projector” you set <b>“Projector display”</b> (Light or Dark) and <b>“Names on the projector”</b>.</li>
         </ul>
       </div>
       <figure class="mt-pic">
@@ -869,7 +872,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
       <div class="box">
         <ul>
           <li><b>Microphone:</b> Noise Traffic Light and Noise Game only measure the noise level. Nothing is recorded or stored.</li>
-          <li><b>Class lists, letter templates and photos</b> for dice sides stay on your device and are never synced through iCloud.</li>
+          <li><b>Class lists, letter templates and photos</b> for dice sides stay on your device, are never synced through iCloud and are only part of your device backup.</li>
           <li><b>Settings</b> such as countdown lengths, team names and dice texts are synced through your own iCloud account if you are signed in.</li>
         </ul>
       </div>
@@ -894,7 +897,6 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
             </picture>
           </div>
         </div>
-        <figcaption>The Multitool on the iPhone.</figcaption>
       </figure>
     </section>
   </div>

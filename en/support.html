@@ -77,7 +77,7 @@
           "name": "How do I show a tool on the projector?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Connect the projector with a USB-C or HDMI adapter or with AirPlay (Control Center → Screen Mirroring). The projector then shows the student view while you keep the controls on your device. Noise Traffic Light, Noise Game, Dice, Class Points, Countdown and Random Student run on the projector. Settings, class lists and Parent Letters only you see. If the projector only shows a copy of your screen, the AirPlay receiver does not support a separate display; connect by cable instead. The “Projector” button at the top left switches between the tool and a black screen while a projector is connected. “Projector display” (Light or Dark) and “Names on the projector” are set in Settings under Projector ."
+            "text": "Connect the projector with a USB-C or HDMI adapter or with AirPlay (Control Center → Screen Mirroring). The projector then shows the student view while you keep the controls on your device. Noise Traffic Light, Noise Game, Dice, Class Points, Countdown and Random Student run on the projector. Settings, class lists and Parent Letters are not shown there. If the projector only shows a copy of your screen, the AirPlay receiver does not support a separate display; connect by cable instead. The “Projector” button at the top left switches between the tool and a black screen while a projector is connected. “Projector display” (Light or Dark) and “Names on the projector” are set in Settings under Projector ."
           }
         },
         {
@@ -773,6 +773,9 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
 .rev.pre{opacity:0;transform:translateY(14px)}
 
 @media (max-width:920px){
+  /* Hier bricht die Leiste in mehrere Zeilen um (auf dem Handy über 200 px). Fest am oberen
+     Rand verdeckte sie nach jedem Sprung auf einen Anker den Anfang des Abschnitts. */
+  .bar{position:static}
   .hero{grid-template-columns:1fr;gap:34px;padding:44px 0 36px}
   h1{font-size:2.4rem}
   .mhero h1{font-size:2rem}
@@ -1100,7 +1103,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
 <summary>How do I show a tool on the projector?</summary>
 <div class="answer">
 <p>Connect the projector with a <strong>USB-C or HDMI adapter</strong> or with <strong>AirPlay</strong> (Control Center → Screen Mirroring). The projector then shows the <strong>student view</strong> while you keep the controls on your device.</p>
-<p>Noise Traffic Light, Noise Game, Dice, Class Points, Countdown and Random Student run on the projector. Settings, class lists and Parent Letters only you see. If the projector only shows a copy of your screen, the AirPlay receiver does not support a separate display; connect by cable instead.</p>
+<p>Noise Traffic Light, Noise Game, Dice, Class Points, Countdown and Random Student run on the projector. Settings, class lists and Parent Letters are not shown there. If the projector only shows a copy of your screen, the AirPlay receiver does not support a separate display; connect by cable instead.</p>
 <p>The <strong>&ldquo;Projector&rdquo;</strong> button at the top left switches between the tool and a black screen while a projector is connected. &ldquo;Projector display&rdquo; (Light or Dark) and &ldquo;Names on the projector&rdquo; are set in Settings under <strong>Projector</strong>.</p>
 </div>
 </details>

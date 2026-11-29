@@ -328,6 +328,9 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
 .rev.pre{opacity:0;transform:translateY(14px)}
 
 @media (max-width:920px){
+  /* Hier bricht die Leiste in mehrere Zeilen um (auf dem Handy über 200 px). Fest am oberen
+     Rand verdeckte sie nach jedem Sprung auf einen Anker den Anfang des Abschnitts. */
+  .bar{position:static}
   .hero{grid-template-columns:1fr;gap:34px;padding:44px 0 36px}
   h1{font-size:2.4rem}
   .mhero h1{font-size:2rem}
@@ -699,7 +702,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
         <p>Bleibt die Klasse leise, läuft die Zeit bis zum nächsten Stern; ist sie um, fällt ein Stern ins Glas. Wird es zu laut, beginnt die Zeit von vorn. Die Sterne im Glas bleiben.</p>
         <ul>
           <li><b>Zeit pro Stern</b> und <b>Ruhe-Schwelle</b> stellst du selbst ein.</li>
-          <li>Mit <b>Ziel</b> endet das Spiel bei einer festen Zahl Sterne, mit „Ziel erreicht!“. Ohne Ziel zählt es weiter.</li>
+          <li>Ist <b>Ziel aktiv</b> eingeschaltet, endet das Spiel bei einer festen Zahl Sterne, mit „Ziel erreicht!“. Sonst zählt es weiter.</li>
           <li>Wie bei der Lärm-Ampel misst das Mikrofon nur die Lautstärke.</li>
         </ul>
       </div>
@@ -722,7 +725,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
         <h2>Würfeln in 3D, auch mit eigenen Seiten</h2>
         <p>Bis zu sechs Würfel rollen über den Tisch. Du würfelst per Knopf oder schüttelst das Gerät, dann zeigt die App das Ergebnis, bei Augen mit der Summe.</p>
         <ul>
-          <li><b>Eigene Seiten:</b> Augen, ein kurzer Text (bis 16 Zeichen) oder ein Foto.</li>
+          <li>Jede Seite zeigt Augen, einen kurzen Text (bis 16 Zeichen) oder ein Foto.</li>
           <li><b>Würfelgröße</b> Normal oder Groß, dazu eine Farbe für den Tisch.</li>
           <li>Ein Tipp auf einen Würfel öffnet ihn zum Bearbeiten.</li>
         </ul>
@@ -772,7 +775,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
         <ul>
           <li>Voreingestellt sind <b>2, 5 und 10 Minuten</b>; eigene Dauern von 1 bis 180 Minuten legst du dazu.</li>
           <li>Als <b>Stoppuhr</b> misst er, wie lange etwas dauert.</li>
-          <li>Ist das Gerät gesperrt, meldet eine <b>Mitteilung</b> „Zeit um!“, wenn du Mitteilungen erlaubst.</li>
+          <li>Ist das Gerät gesperrt, meldet eine Mitteilung „Zeit um!“, wenn du Mitteilungen erlaubst.</li>
         </ul>
       </div>
       <figure class="mt-pic">
@@ -795,7 +798,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
         <p>Lege deine Klassen einmal an, dann zieht die App per Knopf oder Schütteln einen Namen. Mit „Ohne Zurücklegen“ kommt jedes Kind einmal dran, danach startest du eine neue Runde.</p>
         <ul>
           <li>Zwei Arten zu ziehen: <b>Ohne Zurücklegen</b> oder <b>Zufällig</b>.</li>
-          <li>Namen <b>eintippen, einfügen</b> oder als <b>CSV- oder Textdatei</b> laden.</li>
+          <li>Namen eintippen, einfügen oder als <b>CSV- oder Textdatei</b> laden.</li>
           <li>Die Namen bleiben <b>auf deinem Gerät</b> und werden nie über iCloud abgeglichen.</li>
         </ul>
       </div>
@@ -819,8 +822,8 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
         <p>Du wählst einen fertigen Brief als PDF, etwa aus Word oder Pages, und setzt Felder wie Name, Klasse und Datum an die passende Stelle. Dann erzeugt die App für jedes Kind der Klasse einen eigenen Brief.</p>
         <ul>
           <li>Auf Wunsch mit <b>GiroCode</b>: ein QR-Code mit den Kontodaten für die Banking-App der Eltern.</li>
-          <li><b>Ein PDF für alle</b> zum Drucken oder <b>ein PDF pro Kind</b> zum Verschicken.</li>
-          <li>Die Briefe gibst du über das <b>Teilen-Menü</b> weiter. Schließt du „Briefe erzeugen“, löscht die App sie wieder.</li>
+          <li><b>„Ein PDF für alle“</b> zum Drucken oder <b>„Ein PDF pro Kind“</b> zum Verschicken.</li>
+          <li>Mit <b>„Teilen oder sichern“</b> gibst du die Briefe weiter. Schließt du „Briefe erzeugen“, löscht die App sie wieder.</li>
         </ul>
       </div>
       <figure class="mt-pic">
@@ -843,8 +846,8 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
         <p>Verbinde einen Beamer per USB-C- oder HDMI-Adapter oder per AirPlay. Er zeigt dann die Schüleransicht des Werkzeugs; bedient wird weiter auf deinem iPad oder iPhone. Wie das Verbinden geht, steht im <a href="support.html#multitool">Support</a>.</p>
         <ul>
           <li>Am Beamer laufen Lärm-Ampel, Lärm-Spiel, Würfel, Klassenpunkte, Countdown und Zufalls-Schüler. Einstellungen, Klassenlisten und Elternbriefe zeigt die App dort nicht.</li>
-          <li>Der <b>Beamer-Knopf</b> oben links schaltet zwischen Werkzeug und schwarzem Bild um.</li>
-          <li><b>Hell oder dunkel</b> am Beamer, und ob dort Vornamen oder ganze Namen stehen, stellst du in den Einstellungen ein.</li>
+          <li>Der Knopf <b>„Beamer“</b> oben links schaltet zwischen Werkzeug und schwarzem Bild um.</li>
+          <li><b>„Beamer-Anzeige“</b> (Hell oder Dunkel) und <b>„Namen am Beamer“</b> stellst du in den Einstellungen unter „Beamer“ ein.</li>
         </ul>
       </div>
       <figure class="mt-pic">
@@ -869,7 +872,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
       <div class="box">
         <ul>
           <li><b>Mikrofon:</b> Lärm-Ampel und Lärm-Spiel messen nur die Lautstärke. Nichts wird aufgenommen oder gespeichert.</li>
-          <li><b>Klassenlisten, Briefvorlagen und Fotos</b> für Würfelseiten bleiben auf deinem Gerät und werden nie über iCloud abgeglichen.</li>
+          <li><b>Klassenlisten, Briefvorlagen und Fotos</b> für Würfelseiten bleiben auf deinem Gerät, werden nie über iCloud abgeglichen und sind nur Teil deiner Geräte-Datensicherung.</li>
           <li><b>Einstellungen</b> wie Countdown-Dauern, Teamnamen und Würfeltexte gleicht die App über dein eigenes iCloud-Konto ab, wenn du dort angemeldet bist.</li>
         </ul>
       </div>
@@ -894,7 +897,6 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
             </picture>
           </div>
         </div>
-        <figcaption>Das Multitool auf dem iPhone.</figcaption>
       </figure>
     </section>
   </div>

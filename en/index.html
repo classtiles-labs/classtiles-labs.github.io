@@ -335,6 +335,9 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
 .rev.pre{opacity:0;transform:translateY(14px)}
 
 @media (max-width:920px){
+  /* Hier bricht die Leiste in mehrere Zeilen um (auf dem Handy über 200 px). Fest am oberen
+     Rand verdeckte sie nach jedem Sprung auf einen Anker den Anfang des Abschnitts. */
+  .bar{position:static}
   .hero{grid-template-columns:1fr;gap:34px;padding:44px 0 36px}
   h1{font-size:2.4rem}
   .mhero h1{font-size:2rem}

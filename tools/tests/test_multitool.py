@@ -363,8 +363,12 @@ class TestMultitoolSeite(unittest.TestCase):
 
     def test_every_picture_has_an_existing_dark_source(self):
         for name in list(MULTITOOL.values()) + list(START.values()):
-            bilder = multitool_pictures(content(read(name)))
+            inhalt = content(read(name))
+            bilder = multitool_pictures(inhalt)
             self.assertTrue(bilder, f"{name}: keine Bilder der App")
+            # Ein nacktes <img> außerhalb von <picture> hätte keine dunkle Fassung.
+            alle = [i for i in IMG.findall(inhalt) if "assets/multitool/" in i]
+            self.assertEqual(len(alle), len(bilder), f"{name}: <img> ohne <picture>")
             for bild in bilder:
                 quellen, imgs = SOURCE.findall(bild), IMG.findall(bild)
                 self.assertEqual((len(quellen), len(imgs)), (1, 1), f"{name}: {bild}")
@@ -439,6 +443,16 @@ class TestMultitoolSeite(unittest.TestCase):
         schmal = block_after(mt, NARROW)
         self.assertEqual(rule(schmal, ".mt-tool").get("grid-template-columns"), "1fr")
         self.assertEqual(rule(mt, ".mt-chips").get("flex-wrap"), "wrap")
+
+    def test_bar_is_not_sticky_on_narrow_screens(self):
+        """Unter 920 px bricht die Leiste in mehrere Zeilen um (auf dem Handy über 200 px hoch).
+        Bliebe sie dort am oberen Rand kleben, verdeckte sie nach einem Sprung über die Chips
+        Abschnittsnamen und Überschrift. Auf breiten Bildschirmen bleibt sie fest."""
+        with open(CSS, encoding="utf-8") as f:
+            css = f.read()
+        shell_css = css[:css.index(MT_MARK)]
+        self.assertEqual(rule(shell_css, ".bar").get("position"), "sticky")
+        self.assertEqual(rule(block_after(shell_css, NARROW), ".bar").get("position"), "static")
 
     def test_start_pages_point_to_the_multitool(self):
         """Ein Abschnitt direkt vor „Smarter digital unterrichten" (bzw. dessen Zwilling):
