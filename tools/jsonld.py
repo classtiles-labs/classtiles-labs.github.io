@@ -35,14 +35,14 @@ EMAIL = "classtiles@icloud.com"
 APP = {
     "de": dict(
         name="ClassTiles — Notenverwaltung",
-        beschreibung="Notenverwaltung für Lehrkräfte mit sechs Modulen auf einer Datenbank: "
+        beschreibung="Notenverwaltung für Lehrkräfte mit sechs Modulen in einer App: "
                      "Noten, Kalender, Planung, Gruppen und Sitzpläne, Dokumentation, "
                      "Klassengeschäfte. Läuft lokal auf dem Gerät, ohne Nutzerkonto und ohne "
                      "Werbung.",
         kategorie="EducationalApplication"),
     "en": dict(
         name="ClassTiles — Grade Management",
-        beschreibung="Grade management for teachers with six modules on one database: grades, "
+        beschreibung="Grade management for teachers with six modules in one app: grades, "
                      "calendar, planning, groups and seating charts, documentation, class tasks. "
                      "Runs locally on the device, with no user account and no ads.",
         kategorie="EducationalApplication"),
