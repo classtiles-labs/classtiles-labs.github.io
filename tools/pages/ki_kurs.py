@@ -29,7 +29,7 @@ NETZ = os.path.join(REPO, "inhalt", "kurs", "netz.json")
 HUB = "digitalisierung-ki.html"
 UEBERSICHT = "ki-kurs.html"
 
-SLOGAN = "Die KI-Welt läuft rasant. Keine Sorge: Wir helfen dir, den Anschluss zu behalten."
+SLOGAN = "KI entwickelt sich rasant. Dieser Kurs hilft dir, Schritt zu halten."
 LINIEN = ("E", "A", "B")
 TICKET = re.compile(r'class="ticket-prompt"')
 STATIONSSEITE = re.compile(r"^ki-kurs-[a-z0-9-]+\.html$")

@@ -31,7 +31,7 @@ THEMEN = [
      "eigenen Beispielen, und ebenso ehrlich dort, wo KI mehr Arbeit macht als sie spart."),
     ("m4", "KI, Datenschutz und Recht",
      "Was an der Schule geht und was nicht: DSGVO, EU AI Act, Schülerdaten in KI-Diensten, "
-     "Einwilligungen. Ohne Panik, aber mit klaren Linien."),
+     "Einwilligungen. Sachlich und verständlich erklärt."),
     ("m1", "Digitaler Lehreralltag",
      "iPad-Workflows, die den Papierstapel wirklich ersetzen: Noten, Planung und Dokumentation "
      "an einer Stelle, unter anderem mit ClassTiles."),
@@ -42,8 +42,8 @@ FORMATE = [
      "Für Kollegien, Fachschaften oder pädagogische Tage, vor Ort oder online. Praxisnah, mit "
      "Zeit zum Ausprobieren am eigenen Gerät statt Folien zum Zusehen."),
     ("Material und Handreichungen",
-     "Leitfäden, Vorlagen und erprobte Beispiele zum Mitnehmen. Damit nach der Fortbildung nicht "
-     "nur ein gutes Gefühl bleibt, sondern etwas, mit dem sich am Montag arbeiten lässt."),
+     "Leitfäden, Vorlagen und erprobte Beispiele zum Mitnehmen. So bleibt nach der Fortbildung "
+     "etwas, mit dem du am Montag arbeiten kannst."),
 ]
 
 
@@ -58,13 +58,13 @@ FORMATE = [
 # „In Vorbereitung" da und verlinkt nichts — ein Link auf eine fehlende Seite wäre kein
 # Schönheitsfehler, sondern ein Fehler, den tools/check-links.py meldet.
 TUEREN = [
-    ("ki-kurs.html", "KI-Kurs: Anschluss behalten",
-     "Die KI-Welt läuft rasant. Drei Linien von den Grundlagen bis zum eigenen Werkzeug, kurze "
-     "Stationen zum Ausprobieren und ein Prompt zum Mitnehmen. Drei Fragen zeigen, wo du "
+    ("ki-kurs.html", "KI-Kurs für Lehrkräfte",
+     "Drei Linien von den Grundlagen bis zum eigenen Werkzeug, mit kurzen Stationen zum "
+     "Ausprobieren, jede mit einem Prompt zum Mitnehmen. Drei Fragen zeigen dir, wo du "
      "einsteigst."),
     ("ki-handbuecher.html", "Die Handbücher",
-     "Sechs Titel über verlässliche KI-Abläufe, von den sechs Begriffen über das "
-     "Unterrichtsmaterial bis zur Übungsseite, die im Browser läuft. Zu jedem Band eine "
+     "Sechs Titel über verlässliche KI-Abläufe: von den sechs Grundbegriffen über das "
+     "Unterrichtsmaterial bis zur Übungsseite, die im Browser läuft. Zu fünf davon gibt es eine "
      "Kurzfassung."),
     ("ki-material.html", "Material für die Klasse",
      "KI-Ampel, Handreichung und Protokoll: drei fertige A4-Blätter, mit denen die KI-Nutzung "
@@ -103,7 +103,8 @@ TUEREN = [
      "die Klassenliste bleibt auf deinem Rechner. Kostenlos zum Laden, mit Prompt."),
     ("ki-glossar.html", "Glossar",
      "Prompt, Kontext, Halluzination, Agent: die Wörter, die überall vorausgesetzt werden. "
-     "Erklärt, und mit dem Sprung an die Stelle im Handbuch, die ausführlich wird."),
+     "Jedes ist erklärt, mit einem Link zu der Stelle im Handbuch, die es ausführlich "
+     "behandelt."),
     ("ki-neues.html", "Neu diese Woche",
      "Was sich getan hat, und kleine Handgriffe für den Unterricht, kurz genug für die "
      "Freistunde."),
@@ -128,10 +129,9 @@ def de():
     body = f'''    <div class="pagetitle" style="max-width:none">
       <div class="eyebrow">Digitalisierung &amp; KI</div>
       <h1>KI im Unterricht, ohne die Kontrolle abzugeben</h1>
-      <p class="mlead">Nicht mehr digital arbeiten, sondern smarter. Hier liegen Handbücher,
-      Material für die Klasse und kurze Notizen für Lehrkräfte, die ihren Alltag mit digitalen
-      Werkzeugen und KI spürbar entlasten wollen, ohne den Anspruch aufzugeben, zu verstehen,
-      was da passiert.</p>
+      <p class="mlead">Hier findest du Handbücher, Material für die Klasse und kurze Notizen
+      für Lehrkräfte, die mit digitalen Werkzeugen und KI spürbar Zeit sparen und trotzdem
+      verstehen wollen, was dabei passiert.</p>
     </div>
 
     <section style="padding:34px 0 0">
@@ -142,33 +142,32 @@ def de():
       <div class="box">
         <h2>Woher das kommt</h2>
         <p>ClassTiles ist im eigenen Unterricht entstanden, weil vorhandene Werkzeuge nicht
-        gepasst haben. Die Fortbildungen entstehen aus derselben Ecke: aus dem, was sich im
-        Schulalltag bewährt hat. <b>Werkzeug statt Selbstzweck</b>: Es geht nicht darum, KI
-        einzusetzen, sondern darum, Zeit für den Unterricht zurückzugewinnen. Und
-        <b>Datenschutz von Anfang an</b>: Schülerdaten gehören nicht versehentlich in einen
-        Chatbot.</p>
+        gepasst haben. Die Fortbildungen, die gerade entstehen, haben denselben Ursprung: Sie
+        sollen zeigen, was sich im Schulalltag bewährt hat. KI ist dabei ein Werkzeug und kein
+        Selbstzweck. Sie soll dir Zeit für den Unterricht zurückgeben. Der Datenschutz gehört von Anfang an dazu:
+        Schülerdaten sollen nicht versehentlich in einem Chatbot landen.</p>
       </div>
     </section>
 
     <section class="rev">
       <div class="head">
         <h2>Fortbildungen fürs Kollegium</h2>
-        <p>Was hier zum Lesen liegt, gibt es auch als Fortbildung: drei Themen, die in der
-        Praxis am häufigsten gefragt werden.</p>
+        <p>Was hier zum Lesen liegt, soll es auch als Fortbildung geben, zunächst zu drei
+        Themen.</p>
       </div>
       <div class="grid">{themen}</div>
       <div class="two" style="margin-top:26px">{formate}</div>
       <p class="note"><b>Noch gibt es nichts zu buchen.</b> Wenn eines der Themen für dich oder
-      dein Kollegium interessant ist, schreib uns. Dann melden wir uns, sobald es so weit ist,
-      und wissen, woran wirklich Bedarf besteht.</p>
+      dein Kollegium interessant ist, schreib uns. So erfahren wir, welche Themen gefragt sind,
+      und melden uns, sobald es losgeht.</p>
       <div class="cta">
         <a class="btn b-solid" href="{MAILTO}">Interesse anmelden</a>
         <a class="btn b-line" href="ki-handbuecher.html">Zu den KI-Handbüchern</a>
       </div>
     </section>
 '''
-    desc = ("KI im Unterricht: Handbücher über verlässliche KI-Abläufe, fertiges Material für "
-            "die Klasse und Fortbildungen für Kollegien. Von der Lehrkraft hinter ClassTiles.")
+    desc = ("KI im Unterricht: Handbücher über verlässliche KI-Abläufe, Material für die Klasse "
+            "und ein KI-Kurs für Lehrkräfte. Von der Lehrkraft hinter ClassTiles.")
     return shell.page("digitalisierung-ki.html", "Digitalisierung & KI — ClassTiles", desc, body)
 
 
@@ -210,7 +209,7 @@ def en_ai():
       and the wording of the classroom handouts. A translation would need rewriting rather
       than translating, and that is not planned.</p>
       <ul>
-        <li><a href="../ki-handbuecher.html">AI handbooks</a> — four volumes on building
+        <li><a href="../ki-handbuecher.html">AI handbooks</a> — six titles on building
         reliable, repeatable AI workflows for lesson preparation and teaching material.</li>
         <li><a href="../ki-material.html">Material for the classroom</a> — three ready-made
         A4 sheets that set out what pupils may use AI for, and how they document it.</li>
