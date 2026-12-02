@@ -156,11 +156,23 @@ Schneiden vermeiden soll.
 Quelle ist ein Ordner unter `~/mobai` mit `handbuch.html`, `screenshots/` und dem PDF:
 
 ```bash
-python3 tools/handbuch-web.py ~/mobai/handbuch3 --slug kalender --modul 2
-# Zahlen aus der Ausgabe in tools/pages/handbuecher.py eintragen, dann:
-python3 tools/pages/handbuecher.py
+python3 tools/handbuch-web.py ~/mobai/handbuch5 --slug kalender --modul 2
+# Funktionshandbuch (keine Modulnummer, Deckblatt mit „Zu finden in“):
+python3 tools/handbuch-web.py ~/mobai/handbuch3 --slug strichliste --funktion strichliste
+# Zahlen aus der Ausgabe in tools/pages/handbuecher.py eintragen (HANDBUECHER bzw. WEITERE)
+# und in en_manuals() in tools/pages/angebot.py, dann:
+python3 tools/pages/handbuecher.py && python3 tools/pages/angebot.py
 python3 tools/apply-shell.py && python3 tools/check-links.py
 ```
+
+Von Hand nachziehen: den Absatz „Handbücher“ auf `index.html` und „Manuals“ auf `en/index.html`
+(welche Handbücher fertig sind). `tools/tests/test_handbuch_zahlen.py` prüft, dass Kapitel,
+Abbildungen, Stand und App-Version in der Übersicht und in `en/manuals.html` zu den Handbuchseiten
+passen.
+
+Ein neues Funktionshandbuch braucht vorher einen Eintrag in `FUNKTION_META` (`tools/handbuch-web.py`,
+Farbe `--fN` in `tools/shell/site.css` hell und dunkel, Zeichen in `shell.GLYPHS`, Anker auf der Startseite)
+und in `MANUALS`, `ACTIVE` und `TWIN` (`tools/shell.py`).
 
 Das PDF wird unverändert übernommen. Ein Neubau aus den WebP-Screenshots wurde versucht und wieder
 verworfen: Chrome rastert beim Drucken jedes Bild in Druckauflösung neu, das Ergebnis war größer

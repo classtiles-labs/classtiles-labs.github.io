@@ -104,6 +104,7 @@
   --sh-3:0 2px 8px rgba(20,24,51,.06), 0 28px 60px -18px rgba(20,24,51,.22);
   --r:18px;
   --m1:#c9d8f5; --m2:#d8cff2; --m3:#c7e6d3; --m4:#f7d9bf; --m5:#f2cdd9; --m6:#c6e4ee;
+  --f1:#f4e3a8; --f2:#dbe7bd;
   --hb-warn:#d9a441; --hb-tip:#4f8f5b;
 }
 @media (prefers-color-scheme: dark){
@@ -116,6 +117,7 @@
     --sh-2:0 2px 6px rgba(0,0,0,.3), 0 12px 28px -8px rgba(0,0,0,.5);
     --sh-3:0 2px 8px rgba(0,0,0,.35), 0 28px 60px -18px rgba(0,0,0,.6);
     --m1:#2c3a5c; --m2:#332d52; --m3:#264132; --m4:#4a3524; --m5:#472b39; --m6:#22414c;
+    --f1:#4a3f1e; --f2:#36421f;
     --hb-warn:#e0b45c; --hb-tip:#6aa87a;
   }
 }
@@ -529,7 +531,13 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
 .neuweiter a:hover{color:var(--ink);background:var(--navy-soft)}
 
 @media (max-width:920px){
-  .hblayout{grid-template-columns:1fr;gap:0}
+  /* minmax(0,…): Die Spalte wächst nicht mit breitem Inhalt über den Bildschirm hinaus. Lange
+     App-Beschriftungen dürfen umbrechen, und die festen Spaltenbreiten der Tabellen (style="width:…mm",
+     fürs PDF gesetzt) weichen der automatischen Verteilung, mit Silbentrennung statt Bruch mitten im Wort. */
+  .hblayout{grid-template-columns:minmax(0,1fr);gap:0}
+  .hb .ui{white-space:normal}
+  .hb th[style]{width:auto!important}
+  .hb th,.hb td{padding:8px;hyphens:auto;-webkit-hyphens:auto}
   .hbnav{display:none}
   .hbtoc{display:block;margin:22px 0 8px}
   .hbhead h1{font-size:1.9rem}
@@ -538,6 +546,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
 
 /* Handbuch-Übersicht */
 .hbfacts{font-size:.84rem;color:var(--ink-3);margin-top:10px}
+.mod .hbort{font-size:.86rem;font-weight:600;color:var(--ink)}
 .hblinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
 .hblinks .btn{padding:9px 15px;font-size:.88rem}
 .soon-tile{opacity:.62}
@@ -722,6 +731,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
         <div class="eyebrow">Auf dem Dashboard</div>
         <h2>Laufende Vorhaben zeigen, was als Nächstes dran ist</h2>
         <p>Manches kehrt im Unterricht regelmäßig wieder: der Vokabeltest alle zwei Wochen, jedes Mal mit anderen Seiten, oder das Lesetagebuch, das du jede Woche einsammelst. Legst du so etwas als laufendes Vorhaben an, merkt sich ClassTiles den Rhythmus und die Etappen. Unter „Demnächst“ stehen bis zu vier Vorhaben, die in den kommenden sieben Tagen fällig sind. Ist der Vokabeltest geschrieben, hakst du ihn mit einem Tipp auf den Kreis ab. Beim nächsten Mal sind die Seiten 38 bis 41 dran.</p>
+        <div class="cta" style="margin-top:18px"><a class="btn b-line" href="handbuch-laufende-vorhaben.html">Zum Handbuch Laufende Vorhaben</a></div>
       </div>
       <figure class="shot">
         <img src="assets/vorhaben-demnaechst.webp" width="1800" height="1280" alt="Dashboard von ClassTiles auf dem iPad: unter „Demnächst“ die Vorhaben Hausaufgabenheft kontrollieren, Lesetagebuch einsammeln, Vokabeltest und Klassenarbeit zurückgeben, darunter die Strichliste mit 8a, 7b, 10c und dem Knopf „2 × Eltern informieren“" loading="lazy">
@@ -779,6 +789,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
         <div class="eyebrow">Neu in ClassTiles 1.2</div>
         <h2>Die Strichliste für fehlende Hausaufgaben und vergessenes Material</h2>
         <p>In der Kontrolle wählst du unter „Was fehlt?“ Hausaufgabe oder Material und tippst jedes Kind an, bei dem es fehlt. Auf dem iPad und dem Mac geht das auch direkt im Sitzplan. Ab einer Häufigkeit, die du festlegst, meldet sich ClassTiles und setzt das Kind auf „Eltern informieren“. Wissen die Eltern Bescheid, tippst du auf „Eltern informiert“, und ClassTiles legt in der Dokumentation einen Eintrag „Elterngespräch“ an.</p>
+        <div class="cta" style="margin-top:18px"><a class="btn b-line" href="handbuch-strichliste.html">Zum Handbuch Strichliste</a></div>
       </div>
       <figure class="shot">
         <img src="assets/strichliste-kontrolle.webp" width="1800" height="1280" alt="Kontrolle der Strichliste für die Klasse 8a in ClassTiles auf dem iPad: oben „Was fehlt?“ mit Hausaufgabe, Material und Unterschrift, darunter der Sitzplan mit acht Doppelplätzen und dem Pult, drei Plätze markiert, unten ein Hinweis zu Jonas" loading="lazy">
@@ -843,12 +854,12 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
     <section class="rev">
       <div class="head">
         <h2>Smarter digital unterrichten</h2>
-        <p>Neben der App gibt es Handbücher zu den Modulen. Dazu entstehen gerade Fortbildungen, die aus der Unterrichtspraxis kommen.</p>
+        <p>Neben der App gibt es Handbücher zu den Modulen und zu einzelnen Funktionen. Dazu entstehen gerade Fortbildungen, die aus der Unterrichtspraxis kommen.</p>
       </div>
       <div class="two">
         <div class="panel">
           <h3>Handbücher</h3>
-          <p>Schritt für Schritt durch jedes Modul, mit Bildern aus der echten App: was du siehst und was du dort tun kannst. Zwei Handbücher sind fertig, die übrigen entstehen.</p>
+          <p>Schritt für Schritt durch ClassTiles, mit Bildern aus der echten App: was du siehst und was du dort tun kannst. Fertig sind die Handbücher zur Notenverwaltung, zu Gruppen &amp; Sitzordnung, zur Strichliste und zu den laufenden Vorhaben. Die Handbücher zu den übrigen Modulen folgen.</p>
           <div class="cta" style="margin-top:18px">
             <a class="btn b-line" href="handbuecher.html">Zu den Handbüchern</a>
           </div>
@@ -881,7 +892,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
       </div>
       <div>
         <h4>Handbücher &amp; Werkzeuge</h4>
-        <a href="handbuch-notenverwaltung.html">Notenverwaltung</a><a href="handbuch-gruppen-sitzordnung.html">Gruppen &amp; Sitzordnung</a><a href="handbuecher.html">Alle Handbücher</a><a href="notenschluessel-rechner.html">Notenschlüssel-Rechner</a>
+        <a href="handbuch-notenverwaltung.html">Notenverwaltung</a><a href="handbuch-gruppen-sitzordnung.html">Gruppen &amp; Sitzordnung</a><a href="handbuch-strichliste.html">Strichliste</a><a href="handbuch-laufende-vorhaben.html">Laufende Vorhaben</a><a href="handbuecher.html">Alle Handbücher</a><a href="notenschluessel-rechner.html">Notenschlüssel-Rechner</a>
       </div>
       <div>
         <h4>Rechtliches</h4>

@@ -2,6 +2,12 @@
 """Übersetzt ein Druck-Handbuch aus ~/mobai in eine Seite der Website.
 
     python3 tools/handbuch-web.py ~/mobai/handbuch --slug notenverwaltung --modul 1
+    python3 tools/handbuch-web.py ~/mobai/handbuch3 --slug strichliste --funktion strichliste
+
+Ein Modulhandbuch nennt auf dem Deckblatt „Modul N von 6“. Ein Funktionshandbuch (Strichliste,
+Laufende Vorhaben) gehört zu keinem einzelnen Modul: Sein Deckblatt nennt stattdessen im Kolophon
+„Zu finden in“, die Seite bekommt eine eigene Farbe und ein eigenes Zeichen und verweist am Ende auf
+den Abschnitt der Startseite statt auf eine Modulseite.
 
 Die Quelle bleibt unverändert. Deckblatt und Inhaltsverzeichnis sind Druck-Logik und entfallen;
 den Rest der Auszeichnung übernimmt das Skript unverändert — die Klassennamen der Quelle
@@ -35,6 +41,12 @@ MODULE_META = {
     6: ("m6", "tasks", "modul-klassengeschaefte.html", "Klassengeschäfte"),
 }
 
+# Funktion → (Farb-Token, Glyphen-Name, Abschnitt der Startseite, Titel auf dem Deckblatt)
+FUNKTION_META = {
+    "strichliste": ("f1", "tally", "index.html#strichliste", "Strichliste"),
+    "vorhaben": ("f2", "routines", "index.html#vorhaben", "Laufende Vorhaben"),
+}
+
 
 def strip_tags(s):
     # <br> trennt im Druck nur eine Zeile, steht aber für ein Leerzeichen (z. B. im
@@ -56,9 +68,12 @@ def parse(folder):
     meta = {
         "titel": strip_tags(re.search(r"<h1>(.*?)</h1>", cover, re.S).group(1)),
         "claim": strip_tags(re.search(r'<p class="claim">(.*?)</p>', cover, re.S).group(1)),
-        "modul": int(re.search(r"Modul (\d+) von", cover).group(1)),
     }
-    kolophon = dict(re.findall(r'<span class="k">(.*?)</span><span class="v">(.*?)</span>', cover))
+    modul = re.search(r"Modul (\d+) von", cover)
+    meta["modul"] = int(modul.group(1)) if modul else None
+    kolophon = {k: strip_tags(v) for k, v in
+                re.findall(r'<span class="k">(.*?)</span><span class="v">(.*?)</span>', cover)}
+    meta["ort"] = kolophon.get("Zu finden in", "")
     meta["app"] = kolophon.get("App-Version", "")
     meta["stand"] = kolophon.get("Stand", "")
     meta["abbildungshinweis"] = kolophon.get("Abbildungen", "")
@@ -133,8 +148,17 @@ def convert_images(body, folder, slug, root, max_px=1800):
     return body
 
 
-def build_page(meta, slug, pdf_name):
-    farbe, ikone, modulseite, modulname = MODULE_META[meta["modul"]]
+def build_page(meta, slug, pdf_name, funktion=None):
+    if funktion:
+        farbe, ikone, ziel, name = FUNKTION_META[funktion]
+        eyebrow = "Benutzerhandbuch · Funktion"
+        fuss = f'<a href="{ziel}">{html.escape(name)} auf der Startseite →</a>'
+        art = "zur ClassTiles-Funktion"
+    else:
+        farbe, ikone, ziel, name = MODULE_META[meta["modul"]]
+        eyebrow = f'Benutzerhandbuch · Modul {meta["modul"]} von 6'
+        fuss = f'<a href="{ziel}">{html.escape(name)} im Überblick →</a>'
+        art = "zum ClassTiles-Modul"
 
     nav = "".join(f'<li><a href="#kapitel-{n}">{html.escape(t)}</a></li>'
                   for n, t in meta["kapitel"])
@@ -145,12 +169,14 @@ def build_page(meta, slug, pdf_name):
               f'<span><b>App-Version</b> {html.escape(meta["app"])}</span>',
               f'<span><b>Abbildungen</b> {html.escape(meta["abbildungshinweis"])}</span>',
               f'<span><b>Beispielklasse</b> {html.escape(meta["beispielklasse"])}</span>']
+    if funktion:
+        zeilen.insert(0, f'<span><b>Zu finden in</b> {html.escape(meta["ort"])}</span>')
 
     body = f'''    <a class="back" href="handbuecher.html">← Alle Handbücher</a>
     <div class="hbhead" style="--c:var(--{farbe})">
       <span class="glyph">{shell.GLYPHS[ikone]}</span>
       <div>
-        <div class="eyebrow">Benutzerhandbuch · Modul {meta["modul"]} von 6</div>
+        <div class="eyebrow">{eyebrow}</div>
         <h1>{html.escape(meta["titel"])}</h1>
         <p class="claim">{html.escape(meta["claim"])}</p>
       </div>
@@ -170,13 +196,13 @@ def build_page(meta, slug, pdf_name):
 {meta["body"]}
         <div class="hbfoot">
           <a href="handbuecher.html">← Alle Handbücher</a>
-          <a href="{modulseite}">{html.escape(modulname)} im Überblick →</a>
+          {fuss}
         </div>
       </article>
     </div>
 '''
     titel = f'Handbuch {meta["titel"]} — ClassTiles'
-    desc = (f'Benutzerhandbuch zum ClassTiles-Modul {meta["titel"]}: {meta["claim"]}. '
+    desc = (f'Benutzerhandbuch {art} {meta["titel"]}: {meta["claim"]}. '
             f'{len(meta["kapitel"])} Kapitel mit {meta["abbildungen"]} Abbildungen, '
             f'online lesbar und als PDF.')
     return shell.page(f"handbuch-{slug}.html", titel, desc, body)
@@ -186,14 +212,32 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder")
     ap.add_argument("--slug", required=True)
-    ap.add_argument("--modul", type=int, required=True, choices=range(1, 7))
+    weg = ap.add_mutually_exclusive_group(required=True)
+    weg.add_argument("--modul", type=int, choices=range(1, 7))
+    weg.add_argument("--funktion", choices=sorted(FUNKTION_META))
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     a = ap.parse_args()
 
     folder = os.path.abspath(os.path.expanduser(a.folder))
     meta = parse(folder)
-    if meta["modul"] != a.modul:
+    if a.funktion:
+        if meta["modul"] is not None:
+            sys.exit(f"--funktion {a.funktion}, aber das Deckblatt sagt Modul {meta['modul']}")
+        titel = FUNKTION_META[a.funktion][3]
+        if meta["titel"] != titel:
+            sys.exit(f"--funktion {a.funktion} erwartet das Handbuch „{titel}“, "
+                     f"das Deckblatt sagt „{meta['titel']}“")
+        if not meta["ort"]:
+            sys.exit("Das Deckblatt nennt kein „Zu finden in“")
+    elif meta["modul"] is None:
+        sys.exit(f"--modul {a.modul}, aber das Deckblatt nennt keine Modulnummer")
+    elif meta["modul"] != a.modul:
         sys.exit(f"--modul {a.modul}, aber das Deckblatt sagt Modul {meta['modul']}")
+    fehlt = [k for k, v in (("Stand", meta["stand"]), ("App-Version", meta["app"]),
+                            ("Abbildungen", meta["abbildungshinweis"]),
+                            ("Beispielklasse", meta["beispielklasse"])) if not v]
+    if fehlt:
+        sys.exit(f"Im Kolophon fehlt: {', '.join(fehlt)}")
 
     meta["body"] = convert_images(meta["body"], folder, a.slug, a.root)
 
@@ -205,7 +249,7 @@ def main():
     ziel_pdf = os.path.join(a.root, "assets", "handbuch", pdf_name)
     shutil.copyfile(os.path.join(folder, pdf_name), ziel_pdf)
 
-    page = build_page(meta, a.slug, pdf_name)
+    page = build_page(meta, a.slug, pdf_name, a.funktion)
     out = os.path.join(a.root, f"handbuch-{a.slug}.html")
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)

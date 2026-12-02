@@ -99,6 +99,7 @@
   --sh-3:0 2px 8px rgba(20,24,51,.06), 0 28px 60px -18px rgba(20,24,51,.22);
   --r:18px;
   --m1:#c9d8f5; --m2:#d8cff2; --m3:#c7e6d3; --m4:#f7d9bf; --m5:#f2cdd9; --m6:#c6e4ee;
+  --f1:#f4e3a8; --f2:#dbe7bd;
   --hb-warn:#d9a441; --hb-tip:#4f8f5b;
 }
 @media (prefers-color-scheme: dark){
@@ -111,6 +112,7 @@
     --sh-2:0 2px 6px rgba(0,0,0,.3), 0 12px 28px -8px rgba(0,0,0,.5);
     --sh-3:0 2px 8px rgba(0,0,0,.35), 0 28px 60px -18px rgba(0,0,0,.6);
     --m1:#2c3a5c; --m2:#332d52; --m3:#264132; --m4:#4a3524; --m5:#472b39; --m6:#22414c;
+    --f1:#4a3f1e; --f2:#36421f;
     --hb-warn:#e0b45c; --hb-tip:#6aa87a;
   }
 }
@@ -524,7 +526,13 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
 .neuweiter a:hover{color:var(--ink);background:var(--navy-soft)}
 
 @media (max-width:920px){
-  .hblayout{grid-template-columns:1fr;gap:0}
+  /* minmax(0,…): Die Spalte wächst nicht mit breitem Inhalt über den Bildschirm hinaus. Lange
+     App-Beschriftungen dürfen umbrechen, und die festen Spaltenbreiten der Tabellen (style="width:…mm",
+     fürs PDF gesetzt) weichen der automatischen Verteilung, mit Silbentrennung statt Bruch mitten im Wort. */
+  .hblayout{grid-template-columns:minmax(0,1fr);gap:0}
+  .hb .ui{white-space:normal}
+  .hb th[style]{width:auto!important}
+  .hb th,.hb td{padding:8px;hyphens:auto;-webkit-hyphens:auto}
   .hbnav{display:none}
   .hbtoc{display:block;margin:22px 0 8px}
   .hbhead h1{font-size:1.9rem}
@@ -533,6 +541,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
 
 /* Handbuch-Übersicht */
 .hbfacts{font-size:.84rem;color:var(--ink-3);margin-top:10px}
+.mod .hbort{font-size:.86rem;font-weight:600;color:var(--ink)}
 .hblinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
 .hblinks .btn{padding:9px 15px;font-size:.88rem}
 .soon-tile{opacity:.62}
@@ -1219,7 +1228,7 @@ automatischen Verteilung berücksichtigt.</p>
       </div>
       <div>
         <h4>Handbücher &amp; Werkzeuge</h4>
-        <a href="handbuch-notenverwaltung.html">Notenverwaltung</a><a href="handbuch-gruppen-sitzordnung.html">Gruppen &amp; Sitzordnung</a><a href="handbuecher.html">Alle Handbücher</a><a href="notenschluessel-rechner.html">Notenschlüssel-Rechner</a>
+        <a href="handbuch-notenverwaltung.html">Notenverwaltung</a><a href="handbuch-gruppen-sitzordnung.html">Gruppen &amp; Sitzordnung</a><a href="handbuch-strichliste.html">Strichliste</a><a href="handbuch-laufende-vorhaben.html">Laufende Vorhaben</a><a href="handbuecher.html">Alle Handbücher</a><a href="notenschluessel-rechner.html">Notenschlüssel-Rechner</a>
       </div>
       <div>
         <h4>Rechtliches</h4>

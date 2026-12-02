@@ -173,10 +173,11 @@ def de():
 
 def en_manuals():
     body = '''    <div class="pagetitle"><h1>Manuals</h1>
-      <p>Step-by-step guides to the ClassTiles modules</p></div>
+      <p>Step-by-step guides to ClassTiles</p></div>
     <main class="prose">
-      <p>Each ClassTiles module gets its own manual: every screen explained with a screenshot,
-      what you see and what you can do there. Two are finished, the others are being written.</p>
+      <p>Each ClassTiles module gets its own manual, and so do features that are not part of a
+      single module, such as the Tally. Every screen is explained with a screenshot: what you see
+      and what you can do there. Four manuals are finished, the others are being written.</p>
       <p><strong>The manuals are currently available in German only.</strong> They are not
       translated yet, and this page will be updated when that changes.</p>
       <ul>
@@ -186,9 +187,16 @@ def en_manuals():
         <li><a href="../handbuch-gruppen-sitzordnung.html">Gruppen &amp; Sitzordnung</a>
         (Groups &amp; seating) — 10 chapters, 28 figures ·
         <a href="../assets/handbuch/ClassTiles-Handbuch-Gruppen-Sitzordnung.pdf">PDF</a></li>
+        <li><a href="../handbuch-strichliste.html">Strichliste</a> (Tally) — 12 chapters,
+        25 figures ·
+        <a href="../assets/handbuch/ClassTiles-Handbuch-Strichliste.pdf">PDF</a></li>
+        <li><a href="../handbuch-laufende-vorhaben.html">Laufende Vorhaben</a>
+        (Ongoing Plans) — 8 chapters, 22 figures ·
+        <a href="../assets/handbuch/ClassTiles-Handbuch-Laufende-Vorhaben.pdf">PDF</a></li>
       </ul>
-      <p>In the meantime, every module is described in English on its
-      <a href="index.html#module">module page</a>, and the
+      <p>In the meantime, the <a href="index.html#module">home page</a> describes every module
+      in English, along with the <a href="index.html#strichliste">Tally</a> and
+      <a href="index.html#vorhaben">Ongoing Plans</a>, and the
       <a href="support.html">support pages</a> answer the most common questions.</p>
     </main>
 '''

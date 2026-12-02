@@ -100,6 +100,8 @@ ACTIVE["preise.html"] = "preise.html"
 ACTIVE["handbuecher.html"] = "handbuecher.html"
 ACTIVE["handbuch-notenverwaltung.html"] = "handbuecher.html"
 ACTIVE["handbuch-gruppen-sitzordnung.html"] = "handbuecher.html"
+ACTIVE["handbuch-strichliste.html"] = "handbuecher.html"
+ACTIVE["handbuch-laufende-vorhaben.html"] = "handbuecher.html"
 ACTIVE["en/manuals.html"] = "manuals.html"
 ACTIVE["en/digitalisation-ai.html"] = "digitalisation-ai.html"
 # notenschluessel-rechner.html steht mit Absicht NICHT hier: Der Rechner ist ein Seiteneingang
@@ -163,6 +165,8 @@ TWIN.update({v: k for k, v in TWIN.items()
 # Die Handbücher selbst gibt es nur auf Deutsch; die englische Fassung ist die Hinweisseite.
 TWIN["handbuch-notenverwaltung.html"] = "manuals.html"
 TWIN["handbuch-gruppen-sitzordnung.html"] = "manuals.html"
+TWIN["handbuch-strichliste.html"] = "manuals.html"
+TWIN["handbuch-laufende-vorhaben.html"] = "manuals.html"
 
 # Ebenso der KI-Bereich: Die Inhalte richten sich an deutschsprachige Schulen, der englische
 # Zwilling ist für alle Seiten die Hinweisseite.
@@ -204,10 +208,14 @@ LEGAL = {
 MANUALS = {
     "de": [("handbuch-notenverwaltung.html", "Notenverwaltung"),
            ("handbuch-gruppen-sitzordnung.html", "Gruppen &amp; Sitzordnung"),
+           ("handbuch-strichliste.html", "Strichliste"),
+           ("handbuch-laufende-vorhaben.html", "Laufende Vorhaben"),
            ("handbuecher.html", "Alle Handbücher"),
            ("notenschluessel-rechner.html", "Notenschlüssel-Rechner")],
     "en": [("../handbuch-notenverwaltung.html", "Notenverwaltung (DE)"),
            ("../handbuch-gruppen-sitzordnung.html", "Gruppen &amp; Sitzordnung (DE)"),
+           ("../handbuch-strichliste.html", "Strichliste (DE)"),
+           ("../handbuch-laufende-vorhaben.html", "Laufende Vorhaben (DE)"),
            ("manuals.html", "All manuals"),
            ("../notenschluessel-rechner.html", "Notenschlüssel-Rechner (DE)")],
 }
@@ -259,6 +267,9 @@ GLYPHS = {
     "groups": '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-2.8 2.7-4.5 6-4.5s6 1.7 6 4.5M17 14.6c2.4.3 4 1.9 4 4.4"/></svg>',
     "documentation": '<svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9 12.5h6M9 16h6M9 9h3"/></svg>',
     "tasks": '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>',
+    # Funktionen, die zu keinem einzelnen Modul gehören (Handbücher „Weitere Handbücher“)
+    "tally": '<svg viewBox="0 0 24 24"><path d="M6 5v14M10 5v14M14 5v14M18 5v14M3.5 15.5l17-7"/></svg>',
+    "routines": '<svg viewBox="0 0 24 24"><path d="M5 10.5V9a3 3 0 0 1 3-3h11"/><path d="M16 3l3 3-3 3"/><path d="M19 13.5V15a3 3 0 0 1-3 3H5"/><path d="M8 21l-3-3 3-3"/></svg>',
 }
 
 # ---------- Ableitungen aus dem Pfad ----------

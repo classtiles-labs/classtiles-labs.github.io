@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Handbücher — ClassTiles</title>
-  <meta name="description" content="Benutzerhandbücher zur Lehrer-App ClassTiles: Notenverwaltung, Gruppen &amp; Sitzordnung, online lesbar und als PDF. Ein Handbuch je Modul, weitere in Vorbereitung.">
+  <meta name="description" content="Benutzerhandbücher zur Lehrer-App ClassTiles: Notenverwaltung, Gruppen &amp; Sitzordnung, Strichliste, Laufende Vorhaben. Online lesbar und als PDF, weitere in Vorbereitung.">
   <link rel="canonical" href="https://classtiles.de/handbuecher.html">
   <link rel="alternate" hreflang="de" href="https://classtiles.de/handbuecher.html">
   <link rel="alternate" hreflang="en" href="https://classtiles.de/en/manuals.html">
@@ -14,7 +14,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="Handbücher — ClassTiles">
-  <meta property="og:description" content="Benutzerhandbücher zur Lehrer-App ClassTiles: Notenverwaltung, Gruppen &amp; Sitzordnung, online lesbar und als PDF. Ein Handbuch je Modul, weitere in Vorbereitung.">
+  <meta property="og:description" content="Benutzerhandbücher zur Lehrer-App ClassTiles: Notenverwaltung, Gruppen &amp; Sitzordnung, Strichliste, Laufende Vorhaben. Online lesbar und als PDF, weitere in Vorbereitung.">
   <meta property="og:url" content="https://classtiles.de/handbuecher.html">
   <meta property="og:image" content="https://classtiles.de/assets/og-classtiles-de.png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="ClassTiles — Notenverwaltung für Lehrkräfte, auf iPad, iPhone und Mac">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Handbücher — ClassTiles">
-  <meta name="twitter:description" content="Benutzerhandbücher zur Lehrer-App ClassTiles: Notenverwaltung, Gruppen &amp; Sitzordnung, online lesbar und als PDF. Ein Handbuch je Modul, weitere in Vorbereitung.">
+  <meta name="twitter:description" content="Benutzerhandbücher zur Lehrer-App ClassTiles: Notenverwaltung, Gruppen &amp; Sitzordnung, Strichliste, Laufende Vorhaben. Online lesbar und als PDF, weitere in Vorbereitung.">
   <meta name="twitter:image" content="https://classtiles.de/assets/og-classtiles-de.png">
   <script type="application/ld+json">
 {
@@ -54,7 +54,7 @@
       "@id": "https://classtiles.de/handbuecher.html",
       "url": "https://classtiles.de/handbuecher.html",
       "name": "Handbücher — ClassTiles",
-      "description": "Benutzerhandbücher zur Lehrer-App ClassTiles: Notenverwaltung, Gruppen & Sitzordnung, online lesbar und als PDF. Ein Handbuch je Modul, weitere in Vorbereitung.",
+      "description": "Benutzerhandbücher zur Lehrer-App ClassTiles: Notenverwaltung, Gruppen & Sitzordnung, Strichliste, Laufende Vorhaben. Online lesbar und als PDF, weitere in Vorbereitung.",
       "inLanguage": "de",
       "isPartOf": {
         "@id": "https://classtiles.de/#website"
@@ -97,6 +97,7 @@
   --sh-3:0 2px 8px rgba(20,24,51,.06), 0 28px 60px -18px rgba(20,24,51,.22);
   --r:18px;
   --m1:#c9d8f5; --m2:#d8cff2; --m3:#c7e6d3; --m4:#f7d9bf; --m5:#f2cdd9; --m6:#c6e4ee;
+  --f1:#f4e3a8; --f2:#dbe7bd;
   --hb-warn:#d9a441; --hb-tip:#4f8f5b;
 }
 @media (prefers-color-scheme: dark){
@@ -109,6 +110,7 @@
     --sh-2:0 2px 6px rgba(0,0,0,.3), 0 12px 28px -8px rgba(0,0,0,.5);
     --sh-3:0 2px 8px rgba(0,0,0,.35), 0 28px 60px -18px rgba(0,0,0,.6);
     --m1:#2c3a5c; --m2:#332d52; --m3:#264132; --m4:#4a3524; --m5:#472b39; --m6:#22414c;
+    --f1:#4a3f1e; --f2:#36421f;
     --hb-warn:#e0b45c; --hb-tip:#6aa87a;
   }
 }
@@ -522,7 +524,13 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
 .neuweiter a:hover{color:var(--ink);background:var(--navy-soft)}
 
 @media (max-width:920px){
-  .hblayout{grid-template-columns:1fr;gap:0}
+  /* minmax(0,…): Die Spalte wächst nicht mit breitem Inhalt über den Bildschirm hinaus. Lange
+     App-Beschriftungen dürfen umbrechen, und die festen Spaltenbreiten der Tabellen (style="width:…mm",
+     fürs PDF gesetzt) weichen der automatischen Verteilung, mit Silbentrennung statt Bruch mitten im Wort. */
+  .hblayout{grid-template-columns:minmax(0,1fr);gap:0}
+  .hb .ui{white-space:normal}
+  .hb th[style]{width:auto!important}
+  .hb th,.hb td{padding:8px;hyphens:auto;-webkit-hyphens:auto}
   .hbnav{display:none}
   .hbtoc{display:block;margin:22px 0 8px}
   .hbhead h1{font-size:1.9rem}
@@ -531,6 +539,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
 
 /* Handbuch-Übersicht */
 .hbfacts{font-size:.84rem;color:var(--ink-3);margin-top:10px}
+.mod .hbort{font-size:.86rem;font-weight:600;color:var(--ink)}
 .hblinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
 .hblinks .btn{padding:9px 15px;font-size:.88rem}
 .soon-tile{opacity:.62}
@@ -643,18 +652,27 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
   <div class="wrap">
     <div class="pagetitle" style="max-width:none">
       <div class="eyebrow">Handbücher</div>
-      <h1>Ein Handbuch je Modul</h1>
-      <p class="mlead">Schritt für Schritt durch ClassTiles, mit Bildern aus der echten App,
-      einer echten Beispielklasse und zu jeder Abbildung zwei Sätzen: was Sie sehen und was Sie
-      hier tun können. Online lesen oder als PDF mitnehmen.</p>
+      <h1>Schritt für Schritt durch ClassTiles</h1>
+      <p class="mlead">Zu jedem Modul entsteht ein eigenes Handbuch, dazu kommen Handbücher zu
+      Funktionen wie der Strichliste. Alle zeigen Bilder aus der echten App mit erfundenen
+      Beispielklassen, und zu jeder Abbildung stehen zwei Sätze: was Sie sehen und was Sie hier
+      tun können. Online lesen oder als PDF mitnehmen.</p>
     </div>
 
     <section style="padding:34px 0 0">
+      <div class="head"><h2>Module</h2><p>Ein Handbuch je Modul, in der Reihenfolge der
+      App.</p></div>
       <div class="grid"><div class="mod" style="--c:var(--m1)"><span class="glyph"><svg viewBox="0 0 24 24"><path d="M9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="3.2" rx="1.1"/></svg></span><b>Notenverwaltung</b><span>Noten erfassen und auswerten</span><span class="hbfacts">12 Kapitel · 48 Abbildungen · Stand 7. August 2026 · App 1.0.6</span><div class="hblinks"><a class="btn b-solid" href="handbuch-notenverwaltung.html">Online lesen</a><a class="btn b-line" href="assets/handbuch/ClassTiles-Handbuch-Notenverwaltung.pdf" download>PDF · 14 MB</a></div></div><div class="mod soon-tile" style="--c:var(--m2)"><span class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>Kalender</b><span>Modul 2 von 6</span><em>In Vorbereitung</em></div><div class="mod soon-tile" style="--c:var(--m3)"><span class="glyph"><svg viewBox="0 0 24 24"><path d="M12 6.5c-1.6-1.1-4-1.7-6.5-1.7v13c2.5 0 4.9.6 6.5 1.7"/><path d="M12 6.5c1.6-1.1 4-1.7 6.5-1.7v13c-2.5 0-4.9.6-6.5 1.7"/><path d="M12 6.5v12.3"/></svg></span><b>Planung</b><span>Modul 3 von 6</span><em>In Vorbereitung</em></div><div class="mod" style="--c:var(--m4)"><span class="glyph"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-2.8 2.7-4.5 6-4.5s6 1.7 6 4.5M17 14.6c2.4.3 4 1.9 4 4.4"/></svg></span><b>Gruppen &amp; Sitzordnung</b><span>Gruppen bilden und Plätze zuweisen</span><span class="hbfacts">10 Kapitel · 28 Abbildungen · Stand 8. August 2026 · App 1.0.6</span><div class="hblinks"><a class="btn b-solid" href="handbuch-gruppen-sitzordnung.html">Online lesen</a><a class="btn b-line" href="assets/handbuch/ClassTiles-Handbuch-Gruppen-Sitzordnung.pdf" download>PDF · 6 MB</a></div></div><div class="mod soon-tile" style="--c:var(--m5)"><span class="glyph"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9 12.5h6M9 16h6M9 9h3"/></svg></span><b>Dokumentation</b><span>Modul 5 von 6</span><em>In Vorbereitung</em></div><div class="mod soon-tile" style="--c:var(--m6)"><span class="glyph"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></span><b>Klassengeschäfte</b><span>Modul 6 von 6</span><em>In Vorbereitung</em></div></div>
-      <p class="note">Die Handbücher entstehen nacheinander. Zwei sind fertig, die übrigen folgen.
-      Wer wissen will, wann, findet die Ankündigungen
+      <p class="note">Die Handbücher zu Kalender, Planung, Dokumentation und Klassengeschäften
+      entstehen nacheinander. Wer wissen will, wann, findet die Ankündigungen
       <a href="https://www.instagram.com/classtiles/" target="_blank" rel="noopener noreferrer">auf
       Instagram</a>.</p>
+    </section>
+
+    <section style="padding:56px 0 0">
+      <div class="head"><h2>Weitere Handbücher</h2><p>Für Funktionen, die zu keinem einzelnen
+      Modul gehören.</p></div>
+      <div class="grid"><div class="mod" style="--c:var(--f1)"><span class="glyph"><svg viewBox="0 0 24 24"><path d="M6 5v14M10 5v14M14 5v14M18 5v14M3.5 15.5l17-7"/></svg></span><b>Strichliste</b><span>Festhalten, wer Hausaufgabe oder Material vergessen hat</span><span class="hbort">Zu finden in der Notenverwaltung, im Sitzplan und auf dem Dashboard</span><span class="hbfacts">12 Kapitel · 25 Abbildungen · Stand 2. Dezember 2026 · App 1.2.0</span><div class="hblinks"><a class="btn b-solid" href="handbuch-strichliste.html">Online lesen</a><a class="btn b-line" href="assets/handbuch/ClassTiles-Handbuch-Strichliste.pdf" download>PDF · 7 MB</a></div></div><div class="mod" style="--c:var(--f2)"><span class="glyph"><svg viewBox="0 0 24 24"><path d="M5 10.5V9a3 3 0 0 1 3-3h11"/><path d="M16 3l3 3-3 3"/><path d="M19 13.5V15a3 3 0 0 1-3 3H5"/><path d="M8 21l-3-3 3-3"/></svg></span><b>Laufende Vorhaben</b><span>Wiederkehrende Aufgaben im Blick, Etappe für Etappe</span><span class="hbort">Zu finden auf dem Dashboard, unter „Demnächst“</span><span class="hbfacts">8 Kapitel · 22 Abbildungen · Stand 2. Dezember 2026 · App 1.2.0</span><div class="hblinks"><a class="btn b-solid" href="handbuch-laufende-vorhaben.html">Online lesen</a><a class="btn b-line" href="assets/handbuch/ClassTiles-Handbuch-Laufende-Vorhaben.pdf" download>PDF · 10 MB</a></div></div></div>
     </section>
 
   </div>
@@ -675,7 +693,7 @@ footer{border-top:1px solid var(--hair);margin-top:48px;padding:44px 0 60px}
       </div>
       <div>
         <h4>Handbücher &amp; Werkzeuge</h4>
-        <a href="handbuch-notenverwaltung.html">Notenverwaltung</a><a href="handbuch-gruppen-sitzordnung.html">Gruppen &amp; Sitzordnung</a><a href="handbuecher.html">Alle Handbücher</a><a href="notenschluessel-rechner.html">Notenschlüssel-Rechner</a>
+        <a href="handbuch-notenverwaltung.html">Notenverwaltung</a><a href="handbuch-gruppen-sitzordnung.html">Gruppen &amp; Sitzordnung</a><a href="handbuch-strichliste.html">Strichliste</a><a href="handbuch-laufende-vorhaben.html">Laufende Vorhaben</a><a href="handbuecher.html">Alle Handbücher</a><a href="notenschluessel-rechner.html">Notenschlüssel-Rechner</a>
       </div>
       <div>
         <h4>Rechtliches</h4>
