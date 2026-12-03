@@ -77,7 +77,11 @@ def parse(folder):
     meta["app"] = kolophon.get("App-Version", "")
     meta["stand"] = kolophon.get("Stand", "")
     meta["abbildungshinweis"] = kolophon.get("Abbildungen", "")
-    meta["beispielklasse"] = kolophon.get("Beispielklasse", "")
+    # Ein Handbuch mit mehreren Beispielklassen nennt die Zeile „Beispielklassen“, Klassengeschäfte (ohne Klassen)
+    # „Beispiel-Boards“; die Seite übernimmt die Form.
+    meta["beispielklasse_titel"] = next((k for k in ("Beispielklassen", "Beispiel-Boards") if k in kolophon),
+                                        "Beispielklasse")
+    meta["beispielklasse"] = kolophon.get(meta["beispielklasse_titel"], "")
 
     # Deckblatt und Inhaltsverzeichnis raus — beides wird durch Seitenkopf und Kapitelliste ersetzt.
     body = re.sub(r'<section class="cover">.*?</section>', "", body, flags=re.S)
@@ -168,7 +172,7 @@ def build_page(meta, slug, pdf_name, funktion=None):
     zeilen = [f'<span><b>Stand</b> {html.escape(meta["stand"])}</span>',
               f'<span><b>App-Version</b> {html.escape(meta["app"])}</span>',
               f'<span><b>Abbildungen</b> {html.escape(meta["abbildungshinweis"])}</span>',
-              f'<span><b>Beispielklasse</b> {html.escape(meta["beispielklasse"])}</span>']
+              f'<span><b>{meta["beispielklasse_titel"]}</b> {html.escape(meta["beispielklasse"])}</span>']
     if funktion:
         zeilen.insert(0, f'<span><b>Zu finden in</b> {html.escape(meta["ort"])}</span>')
 
