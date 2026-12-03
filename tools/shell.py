@@ -103,6 +103,7 @@ ACTIVE["handbuch-gruppen-sitzordnung.html"] = "handbuecher.html"
 ACTIVE["handbuch-kalender.html"] = "handbuecher.html"
 ACTIVE["handbuch-planung.html"] = "handbuecher.html"
 ACTIVE["handbuch-dokumentation.html"] = "handbuecher.html"
+ACTIVE["handbuch-klassengeschaefte.html"] = "handbuecher.html"
 ACTIVE["handbuch-strichliste.html"] = "handbuecher.html"
 ACTIVE["handbuch-laufende-vorhaben.html"] = "handbuecher.html"
 ACTIVE["en/manuals.html"] = "manuals.html"
@@ -171,6 +172,7 @@ TWIN["handbuch-gruppen-sitzordnung.html"] = "manuals.html"
 TWIN["handbuch-kalender.html"] = "manuals.html"
 TWIN["handbuch-planung.html"] = "manuals.html"
 TWIN["handbuch-dokumentation.html"] = "manuals.html"
+TWIN["handbuch-klassengeschaefte.html"] = "manuals.html"
 TWIN["handbuch-strichliste.html"] = "manuals.html"
 TWIN["handbuch-laufende-vorhaben.html"] = "manuals.html"
 
@@ -217,6 +219,7 @@ MANUALS = {
            ("handbuch-planung.html", "Planung"),
            ("handbuch-gruppen-sitzordnung.html", "Gruppen &amp; Sitzordnung"),
            ("handbuch-dokumentation.html", "Dokumentation"),
+           ("handbuch-klassengeschaefte.html", "Klassengeschäfte"),
            ("handbuch-strichliste.html", "Strichliste"),
            ("handbuch-laufende-vorhaben.html", "Laufende Vorhaben"),
            ("handbuecher.html", "Alle Handbücher"),
@@ -226,6 +229,7 @@ MANUALS = {
            ("../handbuch-planung.html", "Planung (DE)"),
            ("../handbuch-gruppen-sitzordnung.html", "Gruppen &amp; Sitzordnung (DE)"),
            ("../handbuch-dokumentation.html", "Dokumentation (DE)"),
+           ("../handbuch-klassengeschaefte.html", "Klassengeschäfte (DE)"),
            ("../handbuch-strichliste.html", "Strichliste (DE)"),
            ("../handbuch-laufende-vorhaben.html", "Laufende Vorhaben (DE)"),
            ("manuals.html", "All manuals"),

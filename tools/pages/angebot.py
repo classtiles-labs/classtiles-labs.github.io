@@ -175,9 +175,9 @@ def en_manuals():
     body = '''    <div class="pagetitle"><h1>Manuals</h1>
       <p>Step-by-step guides to ClassTiles</p></div>
     <main class="prose">
-      <p>Each ClassTiles module gets its own manual, and so do features that are not part of a
+      <p>Each ClassTiles module has its own manual, and so do features that are not part of a
       single module, such as the Tally. Every screen is explained with a screenshot: what you see
-      and what you can do there. Seven manuals are finished, the others are being written.</p>
+      and what you can do there. All eight manuals are finished.</p>
       <p><strong>The manuals are currently available in German only.</strong> They are not
       translated yet, and this page will be updated when that changes.</p>
       <ul>
@@ -194,6 +194,9 @@ def en_manuals():
         <li><a href="../handbuch-dokumentation.html">Dokumentation</a> (Documentation) — 11 chapters,
         38 figures ·
         <a href="../assets/handbuch/ClassTiles-Handbuch-Dokumentation.pdf">PDF</a></li>
+        <li><a href="../handbuch-klassengeschaefte.html">Klassengeschäfte</a> (Class Tasks) — 11 chapters,
+        13 figures ·
+        <a href="../assets/handbuch/ClassTiles-Handbuch-Klassengeschaefte.pdf">PDF</a></li>
         <li><a href="../handbuch-strichliste.html">Strichliste</a> (Tally) — 12 chapters,
         25 figures ·
         <a href="../assets/handbuch/ClassTiles-Handbuch-Strichliste.pdf">PDF</a></li>
