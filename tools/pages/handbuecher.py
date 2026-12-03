@@ -49,7 +49,11 @@ HANDBUECHER = [
          seite="handbuch-dokumentation.html",
          pdf="assets/handbuch/ClassTiles-Handbuch-Dokumentation.pdf",
          kapitel=11, abbildungen=38, stand="2. Dezember 2026", app="1.2.0"),
-    dict(modul=6, farbe="m6", ikone="tasks", titel="Klassengeschäfte", claim=None),
+    dict(modul=6, farbe="m6", ikone="tasks", titel="Klassengeschäfte",
+         claim="Aufgaben gemeinsam verwalten",
+         seite="handbuch-klassengeschaefte.html",
+         pdf="assets/handbuch/ClassTiles-Handbuch-Klassengeschaefte.pdf",
+         kapitel=11, abbildungen=13, stand="3. Dezember 2026", app="1.2.0"),
 ]
 
 # Funktionen, die über die Module hinweg reichen. Farbe und Zeichen wie im Kopf der Handbuchseite
@@ -96,7 +100,7 @@ def kachel(h):
 BODY = '''    <div class="pagetitle" style="max-width:none">
       <div class="eyebrow">Handbücher</div>
       <h1>Schritt für Schritt durch ClassTiles</h1>
-      <p class="mlead">Zu jedem Modul entsteht ein eigenes Handbuch, dazu kommen Handbücher zu
+      <p class="mlead">Zu jedem Modul gibt es ein eigenes Handbuch, dazu Handbücher zu
       Funktionen wie der Strichliste. Alle zeigen Bilder aus der echten App mit erfundenen
       Beispielklassen, und zu jeder Abbildung stehen zwei Sätze: was Sie sehen und was Sie hier
       tun können. Online lesen oder als PDF mitnehmen.</p>
@@ -145,7 +149,8 @@ def main():
     fertig = [h for h in HANDBUECHER + WEITERE if h["claim"]]
     desc = (f"Benutzerhandbücher zur Lehrer-App ClassTiles: "
             f"{', '.join(h['titel'] for h in fertig)}. "
-            f"Online lesbar und als PDF, weitere in Vorbereitung.")
+            f"Online lesbar und als PDF"
+            f"{', weitere in Vorbereitung.' if len(fertig) < len(HANDBUECHER) + len(WEITERE) else '.'}")
     page = shell.page("handbuecher.html", "Handbücher — ClassTiles", desc, body)
     with open(os.path.join(REPO, "handbuecher.html"), "w", encoding="utf-8") as f:
         f.write(page)
