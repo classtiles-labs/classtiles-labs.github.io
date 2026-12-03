@@ -100,6 +100,9 @@ ACTIVE["preise.html"] = "preise.html"
 ACTIVE["handbuecher.html"] = "handbuecher.html"
 ACTIVE["handbuch-notenverwaltung.html"] = "handbuecher.html"
 ACTIVE["handbuch-gruppen-sitzordnung.html"] = "handbuecher.html"
+ACTIVE["handbuch-kalender.html"] = "handbuecher.html"
+ACTIVE["handbuch-planung.html"] = "handbuecher.html"
+ACTIVE["handbuch-dokumentation.html"] = "handbuecher.html"
 ACTIVE["handbuch-strichliste.html"] = "handbuecher.html"
 ACTIVE["handbuch-laufende-vorhaben.html"] = "handbuecher.html"
 ACTIVE["en/manuals.html"] = "manuals.html"
@@ -165,6 +168,9 @@ TWIN.update({v: k for k, v in TWIN.items()
 # Die Handbücher selbst gibt es nur auf Deutsch; die englische Fassung ist die Hinweisseite.
 TWIN["handbuch-notenverwaltung.html"] = "manuals.html"
 TWIN["handbuch-gruppen-sitzordnung.html"] = "manuals.html"
+TWIN["handbuch-kalender.html"] = "manuals.html"
+TWIN["handbuch-planung.html"] = "manuals.html"
+TWIN["handbuch-dokumentation.html"] = "manuals.html"
 TWIN["handbuch-strichliste.html"] = "manuals.html"
 TWIN["handbuch-laufende-vorhaben.html"] = "manuals.html"
 
@@ -207,13 +213,19 @@ LEGAL = {
 # ohne internes Gewicht.
 MANUALS = {
     "de": [("handbuch-notenverwaltung.html", "Notenverwaltung"),
+           ("handbuch-kalender.html", "Kalender"),
+           ("handbuch-planung.html", "Planung"),
            ("handbuch-gruppen-sitzordnung.html", "Gruppen &amp; Sitzordnung"),
+           ("handbuch-dokumentation.html", "Dokumentation"),
            ("handbuch-strichliste.html", "Strichliste"),
            ("handbuch-laufende-vorhaben.html", "Laufende Vorhaben"),
            ("handbuecher.html", "Alle Handbücher"),
            ("notenschluessel-rechner.html", "Notenschlüssel-Rechner")],
     "en": [("../handbuch-notenverwaltung.html", "Notenverwaltung (DE)"),
+           ("../handbuch-kalender.html", "Kalender (DE)"),
+           ("../handbuch-planung.html", "Planung (DE)"),
            ("../handbuch-gruppen-sitzordnung.html", "Gruppen &amp; Sitzordnung (DE)"),
+           ("../handbuch-dokumentation.html", "Dokumentation (DE)"),
            ("../handbuch-strichliste.html", "Strichliste (DE)"),
            ("../handbuch-laufende-vorhaben.html", "Laufende Vorhaben (DE)"),
            ("manuals.html", "All manuals"),

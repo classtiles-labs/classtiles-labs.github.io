@@ -28,15 +28,27 @@ HANDBUECHER = [
          claim="Noten erfassen und auswerten",
          seite="handbuch-notenverwaltung.html",
          pdf="assets/handbuch/ClassTiles-Handbuch-Notenverwaltung.pdf",
-         kapitel=12, abbildungen=48, stand="7. August 2026", app="1.0.6"),
-    dict(modul=2, farbe="m2", ikone="calendar", titel="Kalender", claim=None),
-    dict(modul=3, farbe="m3", ikone="planning", titel="Planung", claim=None),
+         kapitel=14, abbildungen=65, stand="3. Dezember 2026", app="1.2.0"),
+    dict(modul=2, farbe="m2", ikone="calendar", titel="Kalender",
+         claim="Stundenplan, Termine und Wochennotizen",
+         seite="handbuch-kalender.html",
+         pdf="assets/handbuch/ClassTiles-Handbuch-Kalender.pdf",
+         kapitel=10, abbildungen=36, stand="2. Dezember 2026", app="1.2.0"),
+    dict(modul=3, farbe="m3", ikone="planning", titel="Planung",
+         claim="Stundenthemen, Bausteine und Planungsstand",
+         seite="handbuch-planung.html",
+         pdf="assets/handbuch/ClassTiles-Handbuch-Planung.pdf",
+         kapitel=11, abbildungen=37, stand="3. Dezember 2026", app="1.2.0"),
     dict(modul=4, farbe="m4", ikone="groups", titel="Gruppen & Sitzordnung",
          claim="Gruppen bilden und Plätze zuweisen",
          seite="handbuch-gruppen-sitzordnung.html",
          pdf="assets/handbuch/ClassTiles-Handbuch-Gruppen-Sitzordnung.pdf",
-         kapitel=10, abbildungen=28, stand="8. August 2026", app="1.0.6"),
-    dict(modul=5, farbe="m5", ikone="documentation", titel="Dokumentation", claim=None),
+         kapitel=12, abbildungen=35, stand="3. Dezember 2026", app="1.2.0"),
+    dict(modul=5, farbe="m5", ikone="documentation", titel="Dokumentation",
+         claim="Beobachten, festhalten und fördern",
+         seite="handbuch-dokumentation.html",
+         pdf="assets/handbuch/ClassTiles-Handbuch-Dokumentation.pdf",
+         kapitel=11, abbildungen=38, stand="2. Dezember 2026", app="1.2.0"),
     dict(modul=6, farbe="m6", ikone="tasks", titel="Klassengeschäfte", claim=None),
 ]
 
@@ -74,7 +86,8 @@ def kachel(h):
     return (f'<div class="mod" style="--c:var(--{h["farbe"]})">{kopf}'
             f'<span>{html.escape(h["claim"])}</span>{ort}'
             f'<span class="hbfacts">{h["kapitel"]} Kapitel · {h["abbildungen"]} Abbildungen · '
-            f'Stand {html.escape(h["stand"])} · App {h["app"]}</span>'
+            # Geschützte Leerzeichen: „2. Dezember 2026“ bricht sonst nach „2.“ um.
+            f'Stand&nbsp;{html.escape(h["stand"]).replace(" ", "&nbsp;")} · App&nbsp;{h["app"]}</span>'
             f'<div class="hblinks"><a class="btn b-solid" href="{h["seite"]}">Online lesen</a>'
             f'<a class="btn b-line" href="{h["pdf"]}" download>PDF · {mb(h["pdf"]):.0f} MB</a></div>'
             f'</div>')
@@ -93,11 +106,7 @@ BODY = '''    <div class="pagetitle" style="max-width:none">
       <div class="head"><h2>Module</h2><p>Ein Handbuch je Modul, in der Reihenfolge der
       App.</p></div>
       <div class="grid">{kacheln}</div>
-      <p class="note">Die Handbücher zu Kalender, Planung, Dokumentation und Klassengeschäften
-      entstehen nacheinander. Wer wissen will, wann, findet die Ankündigungen
-      <a href="https://www.instagram.com/classtiles/" target="_blank" rel="noopener noreferrer">auf
-      Instagram</a>.</p>
-    </section>
+{hinweis}    </section>
 
     <section style="padding:56px 0 0">
       <div class="head"><h2>Weitere Handbücher</h2><p>Für Funktionen, die zu keinem einzelnen
@@ -107,8 +116,31 @@ BODY = '''    <div class="pagetitle" style="max-width:none">
 '''
 
 
+# Dativ der Modulnamen für „Die Handbücher zu …“; nicht genannte Namen bleiben unverändert.
+DATIV = {"Klassengeschäfte": "Klassengeschäften"}
+
+
+def hinweis():
+    """Der Hinweis unter den Modulkacheln nennt die Handbücher, die noch fehlen.
+
+    Aus HANDBUECHER abgeleitet, damit er mit jedem fertigen Handbuch von selbst stimmt.
+    """
+    offen = [DATIV.get(h["titel"], h["titel"]) for h in HANDBUECHER if not h["claim"]]
+    if not offen:
+        return ""
+    if len(offen) == 1:
+        satz = f"Das Handbuch zu {offen[0]} entsteht gerade."
+    else:
+        liste = ", ".join(offen[:-1]) + " und " + offen[-1]
+        satz = f"Die Handbücher zu {liste} entstehen nacheinander."
+    return (f'      <p class="note">{html.escape(satz)} Wer wissen will, wann, findet die '
+            f'Ankündigungen\n      <a href="https://www.instagram.com/classtiles/" target="_blank" '
+            f'rel="noopener noreferrer">auf\n      Instagram</a>.</p>\n')
+
+
 def main():
     body = (BODY.replace("{kacheln}", "".join(kachel(h) for h in HANDBUECHER))
+            .replace("{hinweis}", hinweis())
             .replace("{weitere}", "".join(kachel(h) for h in WEITERE)))
     fertig = [h for h in HANDBUECHER + WEITERE if h["claim"]]
     desc = (f"Benutzerhandbücher zur Lehrer-App ClassTiles: "

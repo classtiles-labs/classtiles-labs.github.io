@@ -42,6 +42,41 @@ class TestParse(unittest.TestCase):
         self.assertEqual(self.meta["app"], "1.0.6 (157)")
         self.assertEqual(self.meta["stand"], "9. August 2026")
         self.assertEqual(self.meta["beispielklasse"], "8a · Deutsch · 2 Schüler:innen")
+        self.assertEqual(self.meta["beispielklasse_titel"], "Beispielklasse")
+
+    def test_colophon_accepts_several_example_classes(self):
+        # Kalender (Modul 2) nennt drei Klassen in der Zeile „Beispielklassen“; die Seite übernimmt die Mehrzahl.
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        ziel = os.path.join(tmp, "mini")
+        shutil.copytree(FIXTURE, ziel)
+        pfad = os.path.join(ziel, "handbuch.html")
+        with open(pfad, encoding="utf-8") as f:
+            text = f.read()
+        text = re.sub(r'<span class="k">Beispielklasse</span><span class="v">.*?</span>',
+                      '<span class="k">Beispielklassen</span><span class="v">8a · 7b · 10c</span>', text)
+        with open(pfad, "w", encoding="utf-8") as f:
+            f.write(text)
+        meta = handbuch_web.parse(ziel)
+        self.assertEqual(meta["beispielklasse_titel"], "Beispielklassen")
+        self.assertEqual(meta["beispielklasse"], "8a · 7b · 10c")
+
+    def test_colophon_accepts_example_boards(self):
+        # Klassengeschäfte (Modul 6) kennt keine Klassen; das Deckblatt nennt „Beispiel-Boards“, die Seite übernimmt es.
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        ziel = os.path.join(tmp, "mini")
+        shutil.copytree(FIXTURE, ziel)
+        pfad = os.path.join(ziel, "handbuch.html")
+        with open(pfad, encoding="utf-8") as f:
+            text = f.read()
+        text = re.sub(r'<span class="k">Beispielklasse</span><span class="v">.*?</span>',
+                      '<span class="k">Beispiel-Boards</span><span class="v">Wandertag 7b · Projektwoche</span>', text)
+        with open(pfad, "w", encoding="utf-8") as f:
+            f.write(text)
+        meta = handbuch_web.parse(ziel)
+        self.assertEqual(meta["beispielklasse_titel"], "Beispiel-Boards")
+        self.assertEqual(meta["beispielklasse"], "Wandertag 7b · Projektwoche")
 
     def test_chapters_are_collected_in_order(self):
         self.assertEqual(self.meta["kapitel"], [(1, "Erstes Kapitel"), (2, "Zweites Kapitel")])
