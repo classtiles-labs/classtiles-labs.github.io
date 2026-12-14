@@ -101,6 +101,9 @@ TUEREN = [
     ("ki-serienbrief.html", "Serienbrief mit GiroCode",
      "Ein Elternbrief pro Kind, mit dem Namen im Brief und im GiroCode. Die KI baut das Werkzeug, "
      "die Klassenliste bleibt auf deinem Rechner. Kostenlos zum Laden, mit Prompt."),
+    ("ki-referat-feedback.html", "Referat-Feedback mit Stoppuhr",
+     "Während des Vortrags tippst du je Kriterium an, nach „Stopp“ steht das Feedback mit "
+     "Redezeit und Punkten da. Kostenlos zum Laden, mit Prompt für deinen eigenen Bogen."),
     ("ki-glossar.html", "Glossar",
      "Prompt, Kontext, Halluzination, Agent: die Wörter, die überall vorausgesetzt werden. "
      "Jedes ist erklärt, mit einem Link zu der Stelle im Handbuch, die es ausführlich "
