@@ -1,0 +1,1149 @@
+PAKET: Englisch Jahrgang 8 – Reported Speech
+KENNUNG: englisch8-reported-speech
+FACH: Englisch
+ZEITDRUCK: lang
+
+=== TRAINER 1 ===
+NAME: Nell
+THEMA: Die Zeiten für den Backshift
+HALLO: Ahoy! The gulls said that you were coming today.
+HALLO: Before we cast our nets, let's check your tenses.
+SIEG: My net is full of perfect tenses. Well done!
+NIEDERLAGE: The tide said that you would be back soon. Practise and return!
+REVANCHE: The fish asked if you wanted another round.
+
+FRAGE: Simple present: Tilda ___ (feed) the rabbits every morning.
+ANTWORT: feeds
+FALSCH: feed | is feeding | fed
+
+FRAGE: Present progressive: Look! Callum ___ (ride) a unicycle.
+ANTWORT: is riding
+FALSCH: rides | is rideing | was riding
+
+FRAGE: Simple past: Last summer, Imani ___ (grow) tomatoes on her balcony.
+ANTWORT: grew
+FALSCH: growed | has grown | grows
+
+FRAGE: Past progressive: When the lights went out, Mr Finch ___ (tune) his guitar.
+ANTWORT: was tuning
+FALSCH: tuned | were tuning | is tuning
+
+FRAGE: Present perfect: We ___ (already / buy) the tickets.
+ANTWORT: have already bought
+FALSCH: has already bought | have already buyed | already have buy
+
+FRAGE: Past perfect: When we got to the station, the train ___ (leave).
+ANTWORT: had left
+FALSCH: has left | had leaved | was leaving
+
+FRAGE: Which tense is this? “She was reading a book.”
+ANTWORT: past progressive
+AUCH RICHTIG: past continuous
+FALSCH: simple past | present progressive | past perfect
+
+FRAGE: Which tense is this? “They have finished their project.”
+ANTWORT: present perfect
+FALSCH: simple past | past perfect | present progressive
+
+FRAGE: Which tense is this? “He had forgotten his ticket.”
+ANTWORT: past perfect
+FALSCH: present perfect | simple past | past progressive
+
+FRAGE: Which tense goes with signal words like “every day”, “often” and “usually”?
+ANTWORT: simple present
+AUCH RICHTIG: present simple
+FALSCH: present progressive | simple past | present perfect
+
+FRAGE: Which tense goes with signal words like “yesterday”, “last week” and “two days ago”?
+ANTWORT: simple past
+AUCH RICHTIG: past simple
+FALSCH: present perfect | simple present | past perfect
+
+FRAGE: Which tense goes with “Look!”, “Listen!” and “at the moment”?
+ANTWORT: present progressive
+AUCH RICHTIG: present continuous
+FALSCH: simple present | past progressive | present perfect
+
+FRAGE: Which tense goes with “already”, “ever”, “yet” and “since”?
+ANTWORT: present perfect
+FALSCH: simple past | present progressive | simple present
+
+FRAGE: How do you form the past perfect?
+ANTWORT: had + past participle
+FALSCH: have + past participle | was + -ing form | had + infinitive
+FORM: auswahl
+
+FRAGE: How do you form the past progressive?
+ANTWORT: was/were + -ing form
+FALSCH: had + past participle | is/are + -ing form | did + infinitive
+FORM: auswahl
+
+FRAGE: Write the simple past of “buy”.
+ANTWORT: bought
+
+FRAGE: Write the past participle of “write”.
+ANTWORT: written
+
+FRAGE: Write the past participle of “see”.
+ANTWORT: seen
+
+FRAGE: Past perfect: The film ___ (start) before we arrived.
+ANTWORT: had started
+AUCH RICHTIG: 'd started
+
+FRAGE: Present perfect: Ben ___ (lose) his phone.
+ANTWORT: has lost
+AUCH RICHTIG: 's lost
+
+FRAGE: Past progressive: The children ___ (play) in the garden when it started to rain.
+ANTWORT: were playing
+
+FRAGE: Simple present: Ms Harper ___ (work) at an animal shelter.
+ANTWORT: works
+
+FRAGE: Build the sentence in the past progressive: „Tilda übte gerade Schlagzeug, als ich ankam.“
+SATZ: Tilda was practising the drums when I arrived.
+EXTRA: practised | is
+
+FRAGE: Build the sentence in the present perfect: „Wir haben das neue Lied schon gehört.“
+SATZ: We have already heard the new song.
+EXTRA: hear | has
+
+FRAGE: Build the sentence in the past perfect: „Sie hatte ihr Ticket vergessen.“
+SATZ: She had forgotten her ticket.
+EXTRA: has | forgot
+
+FRAGE: Build the sentence in the simple present: „Callum mag keine lauten Konzerte.“
+SATZ: Callum doesn't like loud concerts.
+EXTRA: don't | likes
+
+FRAGE: Build the sentence in the present progressive: „Sie warten gerade auf den Bus.“
+SATZ: They are waiting for the bus.
+EXTRA: wait | is
+
+FRAGE: Build the sentence with will: „Es wird morgen sonnig sein.“
+SATZ: It will be sunny tomorrow.
+EXTRA: would | is
+
+FRAGE: Build the sentence in the simple past: „Ich konnte den Proberaum nicht finden.“
+SATZ: I couldn't find the practice room.
+EXTRA: can't | found
+
+FRAGE: Build the question in the simple past: „Hast du gestern den Hund gefüttert?“
+SATZ: Did you feed the dog yesterday?
+EXTRA: Do | fed
+
+=== TRAINER 2 ===
+NAME: Alder
+THEMA: Backshift: Present wird Past
+HALLO: The trees whispered that a visitor was walking through the forest.
+HALLO: Here every present tense goes one step back into the past.
+SIEG: The trees say that you know your backshift. Well done!
+NIEDERLAGE: Every big tree was small once. Practise a little and try again.
+REVANCHE: The owls asked me if you were ready for another walk.
+
+FRAGE: Tilda: “I love old songs.” → Tilda said that she ___ old songs.
+ANTWORT: loved
+FALSCH: loves | love | has loved
+
+FRAGE: Callum: “I am nervous.” → Callum said that he ___ nervous.
+ANTWORT: was
+FALSCH: is | were | had
+
+FRAGE: Imani: “My friends are in the garden.” → Imani said that her friends ___ in the garden.
+ANTWORT: were
+FALSCH: are | was | had
+
+FRAGE: Ben: “I play the guitar.” → Ben said that he ___ the guitar.
+ANTWORT: played
+FALSCH: plays | play | was play
+
+FRAGE: Mia: “My brother lives in Leeds.” → Mia said that her brother ___ in Leeds.
+ANTWORT: lived
+FALSCH: lives | live | had live
+
+FRAGE: Leo: “I don't like mushrooms.” → Leo said that he ___ mushrooms.
+ANTWORT: didn't like
+AUCH RICHTIG: did not like
+FALSCH: doesn't like | don't like | didn't liked
+
+FRAGE: Tilda: “I am painting a poster.” → Tilda said that she ___ a poster.
+ANTWORT: was painting
+FALSCH: is painting | painted | were painting
+
+FRAGE: Callum: “We are looking for the cat.” → Callum said that they ___ for the cat.
+ANTWORT: were looking
+FALSCH: are looking | was looking | looked
+
+FRAGE: Imani: “It is getting dark.” → Imani said that it ___ dark.
+ANTWORT: was getting
+FALSCH: is getting | got | were getting
+
+FRAGE: Ms Harper: “The shelter closes at six.” → Ms Harper said that the shelter ___ at six.
+ANTWORT: closed
+FALSCH: closes | had closed | close
+
+FRAGE: Which tense does the simple present become after “said”?
+ANTWORT: simple past
+AUCH RICHTIG: past simple
+FALSCH: past perfect | present perfect | past progressive
+
+FRAGE: Which tense does the present progressive become after “said”?
+ANTWORT: past progressive
+AUCH RICHTIG: past continuous
+FALSCH: simple past | past perfect | present perfect
+
+FRAGE: Choose the correct report. Kai: “I am tired.”
+ANTWORT: Kai said that he was tired.
+FALSCH: Kai said that he is tired. | Kai said that I was tired. | Kai said that he were tired.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Anna: “I'm reading a comic.”
+ANTWORT: Anna said that she was reading a comic.
+FALSCH: Anna said that she is reading a comic. | Anna said that she read a comic. | Anna said that I was reading a comic.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Tom: “My parents work in a bakery.”
+ANTWORT: Tom said that his parents worked in a bakery.
+FALSCH: Tom said that my parents worked in a bakery. | Tom said that his parents work in a bakery. | Tom said that his parents had work in a bakery.
+FORM: auswahl
+
+FRAGE: Sara: “I have a dog.” → Sara said that she ___ a dog.
+ANTWORT: had
+
+FRAGE: Amir: “I know the answer.” → Amir said that he ___ the answer.
+ANTWORT: knew
+
+FRAGE: Lina: “Tilda speaks Welsh.” → Lina said that Tilda ___ Welsh.
+ANTWORT: spoke
+
+FRAGE: Max: “I'm not watching TV.” → Max said that he ___ TV.
+ANTWORT: wasn't watching
+AUCH RICHTIG: was not watching
+
+FRAGE: Imani: “Callum is standing behind me.” → Imani said that Callum ___ behind her.
+ANTWORT: was standing
+
+FRAGE: Ben: “I go to school by bike.” → Ben said that he ___ to school by bike.
+ANTWORT: went
+
+FRAGE: Tilda: “My sister is learning to drive.” → Tilda said that her sister ___ to drive.
+ANTWORT: was learning
+
+FRAGE: Report the sentence. Mia: “I like pizza.”
+SATZ: Mia said that she liked pizza.
+AUCH RICHTIG: Mia said she liked pizza.
+EXTRA: likes | I
+
+FRAGE: Report the sentence. Leo: “I am cold.”
+SATZ: Leo said that he was cold.
+AUCH RICHTIG: Leo said he was cold.
+EXTRA: is | I
+
+FRAGE: Report the sentence. Callum: “I'm cleaning my bike.”
+SATZ: Callum said that he was cleaning his bike.
+AUCH RICHTIG: Callum said he was cleaning his bike.
+EXTRA: is | my
+
+FRAGE: Report the sentence. Tilda: “We often sing in the car.”
+SATZ: Tilda said that they often sang in the car.
+AUCH RICHTIG: Tilda said they often sang in the car.
+EXTRA: sing | we
+
+FRAGE: Report the sentence. Imani: “The dogs are sleeping outside.”
+SATZ: Imani said that the dogs were sleeping outside.
+AUCH RICHTIG: Imani said the dogs were sleeping outside.
+EXTRA: are | was
+
+FRAGE: Report the sentence. Kai: “I don't eat meat.”
+SATZ: Kai said that he didn't eat meat.
+AUCH RICHTIG: Kai said he didn't eat meat.
+EXTRA: doesn't | ate
+
+FRAGE: Report the sentence. Anna: “My phone doesn't work.”
+SATZ: Anna said that her phone didn't work.
+AUCH RICHTIG: Anna said her phone didn't work.
+EXTRA: doesn't | my
+
+FRAGE: Report the sentence. Tom: “It's snowing in the mountains.”
+SATZ: Tom said that it was snowing in the mountains.
+AUCH RICHTIG: Tom said it was snowing in the mountains.
+EXTRA: is | snowed
+
+=== TRAINER 3 ===
+NAME: Hazel
+THEMA: Backshift: zum Past perfect
+HALLO: My basket is full of verbs that travelled far back in time.
+HALLO: Simple past and present perfect? Here they become past perfect.
+SIEG: You have picked every past perfect. My basket is happy!
+NIEDERLAGE: Some mushrooms need more rain. Practise and come back!
+REVANCHE: The frogs told me that you had come back. Let's go!
+
+FRAGE: Tilda: “I saw a fox.” → Tilda said that she ___ a fox.
+ANTWORT: had seen
+FALSCH: saw | has seen | had saw
+
+FRAGE: Callum: “I have lost my drumsticks.” → Callum said that he ___ his drumsticks.
+ANTWORT: had lost
+FALSCH: has lost | lost | had losed
+
+FRAGE: Imani: “We painted the stage.” → Imani said that they ___ the stage.
+ANTWORT: had painted
+FALSCH: painted | have painted | had paint
+
+FRAGE: Ben: “I have never been to Galway.” → Ben said that he ___ to Galway.
+ANTWORT: had never been
+FALSCH: has never been | never was | had never was
+
+FRAGE: Mia: “I bought a new T-shirt.” → Mia said that she ___ a new T-shirt.
+ANTWORT: had bought
+FALSCH: bought | had buyed | has bought
+
+FRAGE: Ms Harper: “Many families have adopted a cat.” → Ms Harper said that many families ___ a cat.
+ANTWORT: had adopted
+FALSCH: have adopted | adopted | has adopted
+
+FRAGE: Leo: “I didn't finish my homework.” → Leo said that he ___ his homework.
+ANTWORT: hadn't finished
+AUCH RICHTIG: had not finished
+FALSCH: didn't finish | hasn't finished | hadn't finish
+
+FRAGE: Tilda: “I had never played in a band before.” → Tilda said that she ___ in a band before.
+ANTWORT: had never played
+FALSCH: has never played | never played | had never play
+
+FRAGE: Which tense does the simple past become after “said”?
+ANTWORT: past perfect
+FALSCH: simple past | present perfect | past progressive
+
+FRAGE: Which tense does the present perfect become after “said”?
+ANTWORT: past perfect
+FALSCH: simple past | present perfect | simple present
+
+FRAGE: What happens to the past perfect in reported speech?
+ANTWORT: It stays the same.
+FALSCH: It becomes the simple past. | It becomes the present perfect. | It becomes the past progressive.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Kai: “I found a wallet.”
+ANTWORT: Kai said that he had found a wallet.
+FALSCH: Kai said that he has found a wallet. | Kai said that he had find a wallet. | Kai said that I had found a wallet.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Anna: “I have already eaten.”
+ANTWORT: Anna said that she had already eaten.
+FALSCH: Anna said that she has already eaten. | Anna said that she had already ate. | Anna said that she already eaten.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Tom: “We met a famous actor.”
+ANTWORT: Tom said that they had met a famous actor.
+FALSCH: Tom said that we had met a famous actor. | Tom said that they have met a famous actor. | Tom said that they had meet a famous actor.
+FORM: auswahl
+
+FRAGE: Callum: “I went to a flea market.” → Callum said that he ___ to a flea market.
+ANTWORT: had gone
+FALSCH: had went | has gone | went
+
+FRAGE: Sara: “I wrote a story.” → Sara said that she ___ a story.
+ANTWORT: had written
+
+FRAGE: Amir: “I have broken my arm.” → Amir said that he ___ his arm.
+ANTWORT: had broken
+
+FRAGE: Lina: “I forgot my ticket.” → Lina said that she ___ her ticket.
+ANTWORT: had forgotten
+
+FRAGE: Max: “I have arrived.” → Max said that he ___.
+ANTWORT: had arrived
+
+FRAGE: Imani: “Tilda gave me a plant.” → Imani said that Tilda ___ her a plant.
+ANTWORT: had given
+
+FRAGE: Ben: “I didn't see the sign.” → Ben said that he ___ the sign.
+ANTWORT: hadn't seen
+AUCH RICHTIG: had not seen
+
+FRAGE: Tilda: “I was ill on Friday.” → Tilda said that she ___ ill on Friday.
+ANTWORT: had been
+
+FRAGE: Report the sentence. Mia: “I lost my key.”
+SATZ: Mia said that she had lost her key.
+AUCH RICHTIG: Mia said she had lost her key.
+EXTRA: has | my
+
+FRAGE: Report the sentence. Leo: “I have finished the test.”
+SATZ: Leo said that he had finished the test.
+AUCH RICHTIG: Leo said he had finished the test.
+EXTRA: has | finish
+
+FRAGE: Report the sentence. Callum: “We took the wrong road.”
+SATZ: Callum said that they had taken the wrong road.
+AUCH RICHTIG: Callum said they had taken the wrong road.
+EXTRA: took | we
+
+FRAGE: Report the sentence. Imani: “I have fed the rabbits.”
+SATZ: Imani said that she had fed the rabbits.
+AUCH RICHTIG: Imani said she had fed the rabbits.
+EXTRA: has | I
+
+FRAGE: Report the sentence. Kai: “I didn't hear the alarm.”
+SATZ: Kai said that he hadn't heard the alarm.
+AUCH RICHTIG: Kai said he hadn't heard the alarm.
+EXTRA: didn't | hear
+
+FRAGE: Report the sentence. Anna: “We have been to Cardiff.”
+SATZ: Anna said that they had been to Cardiff.
+AUCH RICHTIG: Anna said they had been to Cardiff.
+EXTRA: have | we
+
+FRAGE: Report the sentence. Tom: “The bus left early.”
+SATZ: Tom said that the bus had left early.
+AUCH RICHTIG: Tom said the bus had left early.
+EXTRA: leaved | has
+
+FRAGE: Report the sentence. Ben: “I had already eaten.”
+SATZ: Ben said that he had already eaten.
+AUCH RICHTIG: Ben said he had already eaten.
+EXTRA: has | ate
+
+=== TRAINER 4 ===
+NAME: Rashid
+THEMA: Backshift: will, can, must
+HALLO: My mirror shows the past: will turns into would.
+HALLO: Can, will and must? Show me how they travel back in time.
+SIEG: You said that you could cross the dunes – and you did! Well done.
+NIEDERLAGE: The sand moves fast. Rest a little and try again.
+REVANCHE: The camels said that they would wait for you. Ready?
+
+FRAGE: Callum to Tilda: “I will wait for you.” → Callum said that he ___ wait for her.
+ANTWORT: would
+FALSCH: will | could | was
+
+FRAGE: Tilda: “I can cook very well.” → Tilda said that she ___ cook very well.
+ANTWORT: could
+FALSCH: can | would | had
+
+FRAGE: Mr Finch to us: “You must practise every day.” → Mr Finch said that we ___ practise every day.
+ANTWORT: had to
+FALSCH: must | have to | would
+
+FRAGE: Imani: “I have to look after my brother.” → Imani said that she ___ look after her brother.
+ANTWORT: had to
+FALSCH: has to | have to | must
+
+FRAGE: Ben: “I'm going to visit my aunt.” → Ben said that he ___ visit his aunt.
+ANTWORT: was going to
+FALSCH: is going to | were going to | had going to
+
+FRAGE: Mia: “I won't be late.” → Mia said that she ___ be late.
+ANTWORT: wouldn't
+AUCH RICHTIG: would not
+FALSCH: won't | will not | couldn't
+
+FRAGE: Leo: “I can't come to the party.” → Leo said that he ___ come to the party.
+ANTWORT: couldn't
+AUCH RICHTIG: could not
+FALSCH: can't | wouldn't | cannot
+
+FRAGE: Ms Harper to us: “You can walk the dogs.” → Ms Harper said that we ___ walk the dogs.
+ANTWORT: could
+FALSCH: can | would | must
+
+FRAGE: Tilda: “I could read when I was four.” → Tilda said that she ___ read when she was four.
+ANTWORT: could
+FALSCH: can | had could | would
+
+FRAGE: Callum: “I would like a sandwich.” → Callum said that he ___ like a sandwich.
+ANTWORT: would
+FALSCH: will | wouldn't | had
+
+FRAGE: What does “will” become after “said”?
+ANTWORT: would
+FALSCH: will | could | had
+
+FRAGE: What does “must” become after “said”?
+ANTWORT: had to
+FALSCH: has to | must | would
+
+FRAGE: Which modal verbs do not change in reported speech?
+ANTWORT: could, would, should, might
+FALSCH: can, will, must, may | can, could, will, would | must, should, can, might
+FORM: auswahl
+
+FRAGE: Choose the correct report. Kai to me: “I will help you.”
+ANTWORT: Kai said that he would help me.
+FALSCH: Kai said that he will help me. | Kai said that he could help me. | Kai said that I would help him.
+FORM: auswahl
+
+FRAGE: Choose the correct report with backshift. Anna: “We must buy tickets.”
+ANTWORT: Anna said that they had to buy tickets.
+FALSCH: Anna said that they must buy tickets. | Anna said that we had to buy tickets. | Anna said that they have to buy tickets.
+FORM: auswahl
+
+FRAGE: Tom: “I will be there.” → Tom said that he ___ be there.
+ANTWORT: would
+
+FRAGE: Sara: “I can't find my bag.” → Sara said that she ___ find her bag.
+ANTWORT: couldn't
+AUCH RICHTIG: could not
+
+FRAGE: Amir: “I must go home.” → Amir said that he ___ go home.
+ANTWORT: had to
+
+FRAGE: Lina: “We are going to start a band.” → Lina said that they ___ start a band.
+ANTWORT: were going to
+
+FRAGE: Max: “I should study more.” → Max said that he ___ study more.
+ANTWORT: should
+
+FRAGE: Imani: “Callum might win a prize.” → Imani said that Callum ___ win a prize.
+ANTWORT: might
+
+FRAGE: Tilda to Imani: “I'll lend you my bike.” → Tilda said that she ___ lend Imani her bike.
+ANTWORT: would
+
+FRAGE: Report the sentence. Callum: “I will carry the boxes.”
+SATZ: Callum said that he would carry the boxes.
+AUCH RICHTIG: Callum said he would carry the boxes.
+EXTRA: will | I
+
+FRAGE: Report the sentence. Mia: “I can speak French.”
+SATZ: Mia said that she could speak French.
+AUCH RICHTIG: Mia said she could speak French.
+EXTRA: can | I
+
+FRAGE: Report the sentence. Leo: “I must clean my room.”
+SATZ: Leo said that he had to clean his room.
+AUCH RICHTIG: Leo said he had to clean his room.
+EXTRA: must | my
+
+FRAGE: Report the sentence. Tilda: “I'm going to bake a cake.”
+SATZ: Tilda said that she was going to bake a cake.
+AUCH RICHTIG: Tilda said she was going to bake a cake.
+EXTRA: is | I
+
+FRAGE: Report the sentence. Ben: “I won't tell anyone.”
+SATZ: Ben said that he wouldn't tell anyone.
+AUCH RICHTIG: Ben said he wouldn't tell anyone.
+EXTRA: won't | I
+
+FRAGE: Report the sentence. Imani: “We have to repair the tent.”
+SATZ: Imani said that they had to repair the tent.
+AUCH RICHTIG: Imani said they had to repair the tent.
+EXTRA: have | we
+
+FRAGE: Report the sentence. Kai: “I could hear the music.”
+SATZ: Kai said that he could hear the music.
+AUCH RICHTIG: Kai said he could hear the music.
+EXTRA: can | heard
+
+FRAGE: Report the sentence. Anna: “It will be cold.”
+SATZ: Anna said that it would be cold.
+AUCH RICHTIG: Anna said it would be cold.
+EXTRA: will | is
+
+=== TRAINER 5 ===
+NAME: Skye
+THEMA: Personen, Zeit und Ort
+HALLO: Up here, today becomes that day and here becomes there!
+HALLO: Hold on to your goggles. Pronouns, time words and place words change too.
+SIEG: You flew through every time word. Brilliant!
+NIEDERLAGE: The wind was too strong today. Practise and fly again!
+REVANCHE: The wind asked if you wanted to fly with me again.
+
+FRAGE: What does “now” become in reported speech?
+ANTWORT: then
+FALSCH: now | there | that day
+
+FRAGE: What does “today” become in reported speech?
+ANTWORT: that day
+FALSCH: today | the day before | the next day
+
+FRAGE: What does “yesterday” become in reported speech?
+ANTWORT: the day before
+AUCH RICHTIG: the previous day
+FALSCH: yesterday | the next day | that day
+
+FRAGE: What does “tomorrow” become in reported speech?
+ANTWORT: the next day
+AUCH RICHTIG: the following day
+FALSCH: tomorrow | the day before | that day
+
+FRAGE: What does “here” become in reported speech?
+ANTWORT: there
+FALSCH: here | then | where
+
+FRAGE: What does “next week” become in reported speech?
+ANTWORT: the following week
+AUCH RICHTIG: the next week
+FALSCH: next week | the week before | that week
+
+FRAGE: What does “two years ago” become in reported speech?
+ANTWORT: two years before
+FALSCH: two years ago | two years after | two years later
+
+FRAGE: What does “last year” become in reported speech?
+ANTWORT: the year before
+FALSCH: last year | the next year | that year
+
+FRAGE: What does “this” become in reported speech?
+ANTWORT: that
+FALSCH: this | these | those
+
+FRAGE: What does “tonight” become in reported speech?
+ANTWORT: that night
+FALSCH: tonight | the night before | the next night
+
+FRAGE: Imani: “I sold my old bike yesterday.” → Imani said that she had sold her old bike ___.
+ANTWORT: the day before
+AUCH RICHTIG: the previous day
+FALSCH: yesterday | the next day | that day
+
+FRAGE: Callum: “I'm playing in a concert tomorrow.” → Callum said that he was playing in a concert ___.
+ANTWORT: the next day
+AUCH RICHTIG: the following day
+FALSCH: tomorrow | the day before | that day
+
+FRAGE: Choose the correct report. Ben: “I'm here now.”
+ANTWORT: Ben said that he was there then.
+FALSCH: Ben said that he was here now. | Ben said that he is there then. | Ben said that I was there then.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Mia to Leo: “I can meet you tomorrow.”
+ANTWORT: Mia said that she could meet him the next day.
+FALSCH: Mia said that she could meet you the next day. | Mia said that she could meet him tomorrow. | Mia said that she can meet him the next day.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Mr Finch: “We will practise this song today.”
+ANTWORT: Mr Finch said that they would practise that song that day.
+FALSCH: Mr Finch said that they would practise this song today. | Mr Finch said that we will practise that song that day. | Mr Finch said that they would practise that song the day before.
+FORM: auswahl
+
+FRAGE: Tilda: “I feed the ducks here every weekend.” → Tilda said that she fed the ducks ___ every weekend.
+ANTWORT: there
+
+FRAGE: Leo: “I'm tired now.” → Leo said that he was tired ___.
+ANTWORT: then
+
+FRAGE: Anna: “I lost my phone last night.” → Anna said that she had lost her phone ___.
+ANTWORT: the night before
+
+FRAGE: Tom: “Our test is next week.” → Tom said that ___ test was the following week.
+ANTWORT: their
+
+FRAGE: Sara: “I visited my grandma two days ago.” → Sara said that she had visited her grandma two days ___.
+ANTWORT: before
+
+FRAGE: Kai: “I love my new bike.” → Kai said that he loved ___ new bike.
+ANTWORT: his
+
+FRAGE: Callum to his sister: “I need your advice today.” → Callum said that he needed ___ advice that day.
+ANTWORT: her
+
+FRAGE: Report the sentence. Leo: “I am busy today.”
+SATZ: Leo said that he was busy that day.
+AUCH RICHTIG: Leo said he was busy that day.
+EXTRA: today | is
+
+FRAGE: Report the sentence. Mia: “I saw Tilda yesterday.”
+SATZ: Mia said that she had seen Tilda the day before.
+AUCH RICHTIG: Mia said she had seen Tilda the day before.
+EXTRA: yesterday | saw
+
+FRAGE: Report the sentence. Ben to Anna: “I will call you tomorrow.”
+SATZ: Ben said that he would call her the next day.
+AUCH RICHTIG: Ben said he would call her the next day.
+EXTRA: tomorrow | you
+
+FRAGE: Report the sentence. Imani: “We are camping here.”
+SATZ: Imani said that they were camping there.
+AUCH RICHTIG: Imani said they were camping there.
+EXTRA: here | we
+
+FRAGE: Report the sentence. Callum: “I like this song.”
+SATZ: Callum said that he liked that song.
+AUCH RICHTIG: Callum said he liked that song.
+EXTRA: this | likes
+
+FRAGE: Report the sentence. Anna: “I am leaving now.”
+SATZ: Anna said that she was leaving then.
+AUCH RICHTIG: Anna said she was leaving then.
+EXTRA: now | is
+
+FRAGE: Report the sentence. Tom: “My cousin arrived last week.”
+SATZ: Tom said that his cousin had arrived the week before.
+AUCH RICHTIG: Tom said his cousin had arrived the week before.
+EXTRA: my | last
+
+FRAGE: Report the sentence. Leave out “that” after “said”. Kai: “We are going to the zoo tonight.”
+SATZ: Kai said they were going to the zoo that night.
+EXTRA: tonight | we
+
+=== TRAINER 6 ===
+NAME: Gideon
+THEMA: Fragen mit Fragewort
+HALLO: My question machine asked me where you had been all this time.
+HALLO: Remember: in reported questions, do, does and did disappear!
+SIEG: Every gear turns smoothly. Your questions are perfect!
+NIEDERLAGE: One gear was in the wrong place. Fix it and come back!
+REVANCHE: My machine wants to know if you are ready again.
+
+FRAGE: Callum: “Where do you keep your guitar?” → Callum asked Imani where she ___ her guitar.
+ANTWORT: kept
+FALSCH: keeps | did keep | does keep
+
+FRAGE: A visitor: “When does the shelter close?” → A visitor asked Ms Harper when the shelter ___.
+ANTWORT: closed
+FALSCH: closes | did close | does close
+
+FRAGE: Imani: “What are you cooking?” → Imani asked Tilda what she ___.
+ANTWORT: was cooking
+FALSCH: is cooking | were cooking | did cook
+
+FRAGE: Ben: “Why is the bus late?” → Ben asked why the bus ___ late.
+ANTWORT: was
+FALSCH: is | did be | were
+
+FRAGE: Mia: “How old are you?” → Mia asked Leo how old he ___.
+ANTWORT: was
+FALSCH: is | were | did be
+
+FRAGE: Imani: “When did you write this song?” → Imani asked Tilda when she ___ that song.
+ANTWORT: had written
+FALSCH: did write | had wrote | has written
+
+FRAGE: Callum: “What did you eat at the party?” → Callum asked Imani what she ___ at the party.
+ANTWORT: had eaten
+FALSCH: did eat | had ate | has eaten
+
+FRAGE: What happens to do, does and did in reported questions?
+ANTWORT: They disappear.
+FALSCH: They stay. | They move to the end. | They become had.
+FORM: auswahl
+
+FRAGE: What comes after the question word in a reported question?
+ANTWORT: subject + verb
+FALSCH: verb + subject | did + subject | do + subject + verb
+FORM: auswahl
+
+FRAGE: Which punctuation mark ends a reported question?
+ANTWORT: a full stop
+AUCH RICHTIG: full stop | a period | period
+FALSCH: a question mark | an exclamation mark | a comma
+
+FRAGE: Choose the correct report. Tilda: “Where is the dog food?”
+ANTWORT: Tilda asked where the dog food was.
+FALSCH: Tilda asked where was the dog food. | Tilda asked where the dog food is. | Tilda asked where is the dog food.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Callum: “What time does the concert start?”
+ANTWORT: Callum asked what time the concert started.
+FALSCH: Callum asked what time did the concert start. | Callum asked what time does the concert start. | Callum asked what time the concert starts.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Ms Harper: “Who has the key?”
+ANTWORT: Ms Harper asked who had the key.
+FALSCH: Ms Harper asked who did have the key. | Ms Harper asked who has the key. | Ms Harper asked who the key had.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Imani: “How many cats live here?”
+ANTWORT: Imani asked how many cats lived there.
+FALSCH: Imani asked how many cats did live there. | Imani asked how many cats lived here. | Imani asked how many cats live there.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Ben to Mia: “Why are you laughing?”
+ANTWORT: Ben asked Mia why she was laughing.
+FALSCH: Ben asked Mia why was she laughing. | Ben asked Mia why she is laughing. | Ben asked Mia why you were laughing.
+FORM: auswahl
+
+FRAGE: Kai: “Where does Tilda swim?” → Kai asked where Tilda ___.
+ANTWORT: swam
+
+FRAGE: Anna to Tom: “What do you want?” → Anna asked Tom what he ___.
+ANTWORT: wanted
+
+FRAGE: Tom: “Where are my keys?” → Tom asked where his keys ___.
+ANTWORT: were
+
+FRAGE: Sara: “When will the train arrive?” → Sara asked when the train ___ arrive.
+ANTWORT: would
+
+FRAGE: Amir to us: “How can I help you?” → Amir asked how he ___ help us.
+ANTWORT: could
+
+FRAGE: Lina to me: “Who called you?” → Lina asked who ___ called me.
+ANTWORT: had
+
+FRAGE: Mr Finch: “Which song are we playing?” → Mr Finch asked which song they ___.
+ANTWORT: were playing
+
+FRAGE: Report the question. Callum to Imani: “Where do you play football?”
+SATZ: Callum asked Imani where she played football.
+EXTRA: did | ?
+
+FRAGE: Report the question. Mia to Kai: “What is your name?”
+SATZ: Mia asked Kai what his name was.
+EXTRA: is | your
+
+FRAGE: Report the question. Leo: “When does the film start?”
+SATZ: Leo asked when the film started.
+EXTRA: does | starts
+
+FRAGE: Report the question. A visitor: “How old is this parrot?”
+SATZ: A visitor asked how old that parrot was.
+EXTRA: is | this
+
+FRAGE: Report the question. Imani to Tilda: “Why did you sell the drums?”
+SATZ: Imani asked Tilda why she had sold the drums.
+EXTRA: did | sell
+
+FRAGE: Report the question. Ben to Anna: “What are you reading?”
+SATZ: Ben asked Anna what she was reading.
+EXTRA: is | ?
+
+FRAGE: Report the question. Tom: “Where can I buy a ticket?”
+SATZ: Tom asked where he could buy a ticket.
+EXTRA: can | I
+
+FRAGE: Report the question. Tilda: “Who made this cake?”
+SATZ: Tilda asked who had made that cake.
+EXTRA: did | this
+
+=== TRAINER 7 ===
+NAME: Freya
+THEMA: Ja-/Nein-Fragen mit if
+HALLO: No question word? Then “if” breaks the ice for you.
+HALLO: My fish asked me if you could report yes/no questions.
+SIEG: You caught every if! The northern lights are dancing.
+NIEDERLAGE: The ice is thin today. Warm up and try again.
+REVANCHE: The northern lights asked if you would come back. Here you are!
+
+FRAGE: Callum: “Do you like spiders?” → Callum asked Imani ___ she liked spiders.
+ANTWORT: if
+AUCH RICHTIG: whether
+FALSCH: that | do | what
+
+FRAGE: A girl: “Can we feed the rabbits?” → A girl asked Ms Harper if they ___ feed the rabbits.
+ANTWORT: could
+FALSCH: can | would | did
+
+FRAGE: Imani: “Are you angry?” → Imani asked Tilda if she ___ angry.
+ANTWORT: was
+FALSCH: is | were | did be
+
+FRAGE: Ben: “Is the window open?” → Ben asked if the window ___ open.
+ANTWORT: was
+FALSCH: is | were | has
+
+FRAGE: Mia: “Do you have a pen?” → Mia asked Leo if he ___ a pen.
+ANTWORT: had
+FALSCH: has | did have | have
+
+FRAGE: A visitor: “Will the puppies be here tomorrow?” → A visitor asked if the puppies would be there ___.
+ANTWORT: the next day
+AUCH RICHTIG: the following day
+FALSCH: tomorrow | the day before | that day
+
+FRAGE: A boy: “Did you find this kitten in a box?” → A boy asked Ms Harper if she ___ that kitten in a box.
+ANTWORT: had found
+FALSCH: did find | has found | had find
+
+FRAGE: Tilda: “Have you ever been on TV?” → Tilda asked Callum if he ___ ever been on TV.
+ANTWORT: had
+FALSCH: has | did | have
+
+FRAGE: Which word can you use instead of “if” in a reported yes/no question?
+ANTWORT: whether
+FALSCH: that | weather | what
+
+FRAGE: Why does a reported yes/no question start with “if”?
+ANTWORT: Because there is no question word.
+FALSCH: Because it is a command. | Because it needs a question mark. | Because the verb stays the same.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Kai to Anna: “Are you hungry?”
+ANTWORT: Kai asked Anna if she was hungry.
+FALSCH: Kai asked Anna that she was hungry. | Kai asked Anna if was she hungry. | Kai asked Anna if she is hungry.
+FORM: auswahl
+
+FRAGE: Choose the correct report. The coach to us: “Do you have any water?”
+ANTWORT: The coach asked us if we had any water.
+FALSCH: The coach asked us do we have any water. | The coach asked us if did we have any water. | The coach asked us if we have any water.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Callum to Tilda: “Can you teach me a song?”
+ANTWORT: Callum asked Tilda if she could teach him a song.
+FALSCH: Callum asked Tilda if she can teach him a song. | Callum asked Tilda if could she teach him a song. | Callum asked Tilda if she could teach me a song.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Imani to Ben: “Did Tilda invite you?”
+ANTWORT: Imani asked Ben if Tilda had invited him.
+FALSCH: Imani asked Ben if did Tilda invite him. | Imani asked Ben if Tilda had invited you. | Imani asked Ben that Tilda had invited him.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Mr Finch: “Is the drummer here?”
+ANTWORT: Mr Finch asked if the drummer was there.
+FALSCH: Mr Finch asked if the drummer was here. | Mr Finch asked if was the drummer there. | Mr Finch asked that the drummer was there.
+FORM: auswahl
+
+FRAGE: Sara to me: “Do you speak English?” → Sara asked if I ___ English.
+ANTWORT: spoke
+
+FRAGE: Amir: “Is it raining?” → Amir asked if it ___.
+ANTWORT: was raining
+
+FRAGE: Lina to me: “Will you help me?” → Lina asked if I ___ help her.
+ANTWORT: would
+
+FRAGE: Max to us: “Did you enjoy the trip?” → Max asked if we ___ the trip.
+ANTWORT: had enjoyed
+
+FRAGE: Tom to me: “Are your parents at home?” → Tom asked if my parents ___ at home.
+ANTWORT: were
+
+FRAGE: Imani: “Do you like jazz?” → Imani wanted to know if Tilda ___ jazz.
+ANTWORT: liked
+
+FRAGE: Callum: “Do I have to wear a tie?” → Callum asked if he ___ wear a tie.
+ANTWORT: had to
+
+FRAGE: Report the question. Callum to Imani: “Do you play chess?”
+SATZ: Callum asked Imani if she played chess.
+EXTRA: do | that
+
+FRAGE: Report the question. Mia to Leo: “Are you ready?”
+SATZ: Mia asked Leo if he was ready.
+EXTRA: are | ?
+
+FRAGE: Report the question. Ben: “Can I sit here?”
+SATZ: Ben asked if he could sit there.
+EXTRA: here | can
+
+FRAGE: Report the question. Kai to Anna: “Did you see the game?”
+SATZ: Kai asked Anna if she had seen the game.
+EXTRA: did | saw
+
+FRAGE: Report the question. Imani: “Is the soup hot?”
+SATZ: Imani asked if the soup was hot.
+EXTRA: is | that
+
+FRAGE: Report the question. Tom to Sara: “Have you finished?”
+SATZ: Tom asked Sara if she had finished.
+EXTRA: has | ?
+
+FRAGE: Report the question. A visitor: “Will the kittens be safe?”
+SATZ: A visitor asked if the kittens would be safe.
+EXTRA: will | that
+
+FRAGE: Report the question with “whether”. Tilda to Callum: “Do you need a towel?”
+SATZ: Tilda asked Callum whether he needed a towel.
+EXTRA: do | that
+
+=== TRAINER 8 ===
+NAME: Celeste
+THEMA: Befehle und Bitten
+HALLO: The stars told me to wait for you here.
+HALLO: Commands and requests: told or asked + person + to + infinitive.
+SIEG: The stars asked me to tell you that you are a star!
+NIEDERLAGE: Even stars need the night to shine. Try again!
+REVANCHE: The stars told me not to give up. Shall we play again?
+
+FRAGE: Mr Finch: “Bring your instruments.” → Mr Finch told the students ___ their instruments.
+ANTWORT: to bring
+FALSCH: bring | brought | that they bring
+
+FRAGE: Mr Finch: “Don't play so fast.” → Mr Finch told the students ___ so fast.
+ANTWORT: not to play
+FALSCH: don't play | not play | didn't play
+
+FRAGE: Mr Finch: “Please close your eyes.” → Mr Finch ___ the students to close their eyes.
+ANTWORT: asked
+FALSCH: said | says | asked please
+
+FRAGE: Ben: “Mr Finch, please listen to me!” → Ben asked Mr Finch to listen to ___.
+ANTWORT: him
+FALSCH: me | them | he
+
+FRAGE: Ms Harper: “Don't wake the puppies.” → Ms Harper told the visitors ___ the puppies.
+ANTWORT: not to wake
+FALSCH: don't wake | not wake | not waking
+
+FRAGE: Imani to Callum: “Please write to me soon.” → Imani asked Callum ___ to her soon.
+ANTWORT: to write
+FALSCH: write | wrote | to writing
+
+FRAGE: Tilda to us: “Stand up, please.” → Tilda asked us ___ up.
+ANTWORT: to stand
+FALSCH: stand | stood | standing
+
+FRAGE: Which reporting verb do you use for a command?
+ANTWORT: told
+FALSCH: asked | said | wanted to know
+
+FRAGE: Which reporting verb do you use for a request with “please”?
+ANTWORT: asked
+FALSCH: told | said | wanted to know
+
+FRAGE: What happens to “please” in a reported request?
+ANTWORT: It disappears.
+FALSCH: It stays at the end. | It becomes “pleased”. | It moves to the front.
+FORM: auswahl
+
+FRAGE: Is there a backshift in reported commands?
+ANTWORT: No, you use to + infinitive.
+FALSCH: Yes, the verb goes one step back. | Yes, you use the past perfect. | No, you use the -ing form.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Mr Finch to us: “Start again.”
+ANTWORT: Mr Finch told us to start again.
+FALSCH: Mr Finch told us start again. | Mr Finch told us that we started again. | Mr Finch said us to start again.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Mia to Leo: “Please help me.”
+ANTWORT: Mia asked Leo to help her.
+FALSCH: Mia asked Leo to help me. | Mia asked Leo please to help her. | Mia told Leo to helped her.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Tilda's dad to Tilda: “Don't lose your key.”
+ANTWORT: Tilda's dad told her not to lose her key.
+FALSCH: Tilda's dad told her don't lose her key. | Tilda's dad told her not to lose your key. | Tilda's dad told her not lose her key.
+FORM: auswahl
+
+FRAGE: Choose the correct report. Callum to Imani: “Please bring me some water.”
+ANTWORT: Callum asked Imani to bring him some water.
+FALSCH: Callum asked Imani to bring me some water. | Callum told Imani please bring him some water. | Callum asked Imani bringing him some water.
+FORM: auswahl
+
+FRAGE: Mr Finch to us: “Sing louder.” → Mr Finch told us to ___ louder.
+ANTWORT: sing
+
+FRAGE: Ms Harper: “Don't open the gate.” → Ms Harper told the children ___ open the gate.
+ANTWORT: not to
+
+FRAGE: Kai to me: “Please open the window.” → Kai asked me to ___ the window.
+ANTWORT: open
+
+FRAGE: Anna to us: “Please don't laugh.” → Anna asked us ___ laugh.
+ANTWORT: not to
+
+FRAGE: Tom to Sara: “Give me your number.” → Tom told Sara to give ___ her number.
+ANTWORT: him
+
+FRAGE: The teacher: “Write your names on the paper.” → The teacher told the students to write ___ names on the paper.
+ANTWORT: their
+
+FRAGE: Mr Finch to us: “Put the drums here.” → Mr Finch told us to put the drums ___.
+ANTWORT: there
+
+FRAGE: Report the command. Mr Finch to us: “Clap your hands.”
+SATZ: Mr Finch told us to clap our hands.
+EXTRA: your | clapped
+
+FRAGE: Report the command. Mr Finch to us: “Don't stop.”
+SATZ: Mr Finch told us not to stop.
+EXTRA: don't | stopped
+
+FRAGE: Report the request. Tilda to Imani: “Please sing with me.”
+SATZ: Tilda asked Imani to sing with her.
+EXTRA: please | me
+
+FRAGE: Report the command. Ms Harper to us: “Don't eat here.”
+SATZ: Ms Harper told us not to eat there.
+EXTRA: here | don't
+
+FRAGE: Report the request. Ben to Anna: “Please help me with my homework.”
+SATZ: Ben asked Anna to help him with his homework.
+EXTRA: me | my
+
+FRAGE: Report the command. Mr Finch: “Tidy your desks.”
+SATZ: Mr Finch told the students to tidy their desks.
+EXTRA: your | tidied
+
+FRAGE: Report the command. Imani to Callum: “Don't burn the pancakes.”
+SATZ: Imani told Callum not to burn the pancakes.
+EXTRA: don't | burnt
+
+FRAGE: Report the request. Callum to Tilda: “Please lend me your helmet.”
+SATZ: Callum asked Tilda to lend him her helmet.
+EXTRA: me | your
+
+=== ENDGEGNER ===
+HALLO: You came all this way. Nobody has asked me anything for years.
+HALLO: Tell me what they said … I have forgotten so many words.
+SIEG: You remembered every word. Maybe I am not alone after all.
+NIEDERLAGE: The mist is thick here. Rest, and then try again.
+
+=== ZETTEL ===
+FRAGE: Lina: “I am happy.” → Lina said that she ___ happy.
+ANTWORT: was
+FALSCH: is | were | had
+
+FRAGE: What does “can” become in reported speech?
+ANTWORT: could
+FALSCH: can | would | had
+
+FRAGE: Sam: “I live on a boat.” → Sam said that he ___ on a boat.
+ANTWORT: lived
+
+FRAGE: Ella: “I am reading.” → Ella said that she ___.
+ANTWORT: was reading
+
+FRAGE: Nora: “I lost my cap.” → Nora said that she ___ her cap.
+ANTWORT: had lost
+FALSCH: lost | has lost | had lose
+
+FRAGE: Liam to me: “I will text you.” → Liam said that he ___ text me.
+ANTWORT: would
+
+FRAGE: Ava: “I must go.” → Ava said that she ___ go.
+ANTWORT: had to
+FALSCH: must | has to | would
+
+FRAGE: Jo: “Where is the bank?” → Jo asked where the bank ___.
+ANTWORT: was
+
+FRAGE: Ida to me: “Do you like cats?” → Ida asked if I ___ cats.
+ANTWORT: liked
+FALSCH: like | likes | did like
+
+FRAGE: Bo to me: “Close the door.” → Bo told me ___ the door.
+ANTWORT: to close
+FALSCH: close | closed | closing
+
+FRAGE: Ruby to us: “Don't shout.” → Ruby told us ___ shout.
+ANTWORT: not to
+FALSCH: don't | not | didn't
+
+FRAGE: Tara: “My birthday is next week.” → Tara said that her birthday was ___.
+ANTWORT: the following week
+AUCH RICHTIG: the next week
+FALSCH: next week | the week before | that week
+
+FRAGE: Which tense does “I have eaten” become after “said”?
+ANTWORT: past perfect
+FALSCH: simple past | present perfect | simple present
+
+FRAGE: Write the simple past of “take”.
+ANTWORT: took
+
+FRAGE: Write the past participle of “speak”.
+ANTWORT: spoken
+
+FRAGE: Amir: “Can I come in?” → Amir asked if he ___ come in.
+ANTWORT: could
+
+FRAGE: Max: “What time is it?” → Max asked what time it ___.
+ANTWORT: was
+FALSCH: is | did be | were
+
+FRAGE: Sara to me: “Please wait.” → Sara asked me ___.
+ANTWORT: to wait
+FALSCH: wait | waited | waiting
+
+FRAGE: Leo: “I'm here.” → Leo said that he was ___.
+ANTWORT: there
+FALSCH: here | then | where
+
+FRAGE: Mia: “I saw a film today.” → Mia said that she had seen a film ___.
+ANTWORT: that day
+FALSCH: today | the day before | the next day

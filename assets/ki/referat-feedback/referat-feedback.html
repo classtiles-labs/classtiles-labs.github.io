@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referat-Feedback</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f3f4f6;color:#1f2937;line-height:1.4}
+main{max-width:860px;margin:0 auto;padding:0 14px 40px}
+header{position:sticky;top:0;z-index:5;background:#f3f4f6;padding:12px 0 10px;text-align:center;border-bottom:1px solid #d1d5db}
+h1{font-size:15px;margin:0 0 4px;font-weight:600;color:#4b5563}
+#clock{font-size:clamp(64px,16vw,120px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1;border-radius:16px;padding:8px 0;margin:4px 0;background:#e5e7eb;color:#374151;transition:background .2s,color .2s}
+#clock.in{background:#16a34a;color:#fff}
+#clock.over{background:#dc2626;color:#fff}
+#clock.under{background:#e5e7eb;color:#374151}
+#state{font-size:15px;font-weight:600;margin-bottom:8px;min-height:22px}
+.row{display:flex;gap:10px;justify-content:center}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px}
+.big{flex:1;max-width:260px;font-size:22px;font-weight:700;padding:14px;color:#fff}
+#start{background:#2563eb}#stop{background:#374151}
+button:disabled{opacity:.35;cursor:default}
+.crit{background:#fff;border-radius:14px;padding:14px;margin-top:14px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.crit h2{font-size:18px;margin:0 0 2px}
+.crit p{margin:0 0 10px;color:#4b5563;font-size:14px}
+.btns{display:flex;gap:8px}
+.lvl{flex:1;min-height:72px;background:#eef0f3;color:#1f2937;font-size:19px;font-weight:700;border:3px solid transparent;padding:8px 4px}
+.lvl small{display:block;font-size:13px;font-weight:500;color:#4b5563}
+.lvl.sel.g{background:#16a34a;color:#fff}.lvl.sel.t{background:#f59e0b;color:#1f2937}.lvl.sel.n{background:#dc2626;color:#fff}
+.lvl.sel small{color:inherit}
+.lvl.sel{border-color:#111827}
+#feedback{display:none;background:#fff;border-radius:14px;padding:18px;margin-top:22px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+#feedback.show{display:block}
+#feedback h2{font-size:20px;margin:16px 0 6px}
+#feedback h2:first-child{margin-top:0}
+#feedback ul{margin:0;padding-left:20px}
+#feedback li{margin:5px 0}
+#feedback .meta{margin-top:16px;padding-top:12px;border-top:1px solid #d1d5db;font-size:17px}
+#feedback .meta p{margin:3px 0}
+.actions{margin-top:16px}
+.actions button{padding:12px 18px;font-size:17px;font-weight:600;background:#2563eb;color:#fff}
+.actions .next{background:#6b7280}
+@media print{
+ body{background:#fff}
+ header,#criteria,.actions{display:none!important}
+ #feedback{display:block!important;box-shadow:none;padding:0;margin:0}
+ #feedback.hide{display:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1>Referat-Feedback · Zielzeit 5–7 Minuten</h1>
+ <div id="clock" class="under">0:00</div>
+ <div id="state">Bereit</div>
+ <div class="row">
+  <button id="start" class="big">Start</button>
+  <button id="stop" class="big" disabled>Stopp</button>
+ </div>
+</header>
+<div id="criteria"></div>
+<section id="feedback" aria-live="polite">
+ <div id="fbText"></div>
+ <div class="actions row" style="justify-content:flex-start;flex-wrap:wrap">
+  <button id="copy">Kopieren</button>
+  <button id="print">Drucken</button>
+  <button id="next" class="next">Nächster Vortrag</button>
+ </div>
+</section>
+</main>
+<script>
+(function(){
+var MAXP=24, LO=300, HI=420;
+var K=[
+{n:"Einstieg und Gliederung",d:"Der Einstieg weckt Interesse, die Gliederung steht am Anfang und wird eingehalten.",p:[3,2,0],
+ s:["Dein Einstieg hat uns neugierig gemacht, und die Gliederung am Anfang hat dich durch den ganzen Vortrag geführt.",
+    "Achte darauf, dass Einstieg und Gliederung beide am Anfang vorkommen und du dich bis zum Schluss an die Gliederung hältst.",
+    "Beginne mit einem Einstieg, der Interesse weckt, etwa mit einer Frage oder einem Bild, und nenne danach in wenigen Stichworten deine Gliederung."]},
+{n:"Fachlicher Inhalt: Produkt, Markt, Kunden",d:"Das Unternehmen wird mit Angebot, Mitbewerbern und Zielgruppe richtig und vollständig vorgestellt.",p:[6,3,0],
+ s:["Du hast das Unternehmen mit seinem Angebot, seinen Mitbewerbern und seiner Zielgruppe richtig und vollständig vorgestellt.",
+    "Prüfe, ob Angebot, Mitbewerber und Zielgruppe alle vorkommen, ergänze, was noch fehlt, und kontrolliere deine Angaben.",
+    "Stelle als Nächstes drei Dinge vor: was das Unternehmen anbietet, wer die Mitbewerber sind und wer die Kunden sind."]},
+{n:"Fachbegriffe",d:"Begriffe wie Angebot, Nachfrage, Standort und Umsatz werden richtig verwendet und kurz erklärt.",p:[4,2,0],
+ s:["Du hast Fachbegriffe wie Angebot, Nachfrage, Standort und Umsatz richtig verwendet und kurz erklärt.",
+    "Erkläre jeden Fachbegriff, den du benutzt, in einem kurzen Satz und prüfe vorher, ob du ihn richtig verwendest.",
+    "Wähle vier Fachbegriffe wie Angebot, Nachfrage, Standort und Umsatz, erkläre jeden in einem Satz und benutze sie im Vortrag."]},
+{n:"Freies Sprechen und Blickkontakt",d:"Der Vortrag wird mit Stichwortkarten gehalten, nicht abgelesen; der Blick geht in die Klasse.",p:[4,2,0],
+ s:["Du hast mit Stichwortkarten frei gesprochen und dabei in die Klasse geschaut.",
+    "Lies noch weniger ab: Schreibe nur Stichworte auf die Karten und schaue bei jedem neuen Gedanken in die Klasse.",
+    "Übe den Vortrag mit Stichwortkarten statt mit ganzen Sätzen und schaue beim Sprechen in die Klasse."]},
+{n:"Folien: lesbar und mit Quellen",d:"Wenig Text, große Schrift, Bilder mit Zweck; jede Folie mit Zahlen oder Bildern nennt ihre Quelle.",p:[3,1,0],
+ s:["Deine Folien waren gut lesbar, und bei Zahlen und Bildern hast du die Quelle genannt.",
+    "Prüfe deine Folien auf Textmenge und Schriftgröße und nenne auf jeder Folie mit Zahlen oder Bildern die Quelle.",
+    "Kürze den Text auf deinen Folien, vergrößere die Schrift und schreibe auf jede Folie mit Zahlen oder Bildern ihre Quelle."]},
+{n:"Fazit und Antworten auf Fragen",d:"Am Ende stehen die wichtigsten Ergebnisse in wenigen Sätzen; Fragen der Klasse werden sachlich beantwortet.",p:[4,2,0],
+ s:["Du hast am Ende die wichtigsten Ergebnisse in wenigen Sätzen zusammengefasst und Fragen der Klasse sachlich beantwortet.",
+    "Fasse die wichtigsten Ergebnisse am Schluss in wenigen Sätzen zusammen und beantworte Fragen der Klasse ruhig und sachlich.",
+    "Beende deinen Vortrag mit zwei bis drei Sätzen zu den wichtigsten Ergebnissen und überlege dir vorher mögliche Fragen der Klasse."]}
+];
+var LV=[["gelungen","g"],["teilweise","t"],["noch nicht","n"]];
+var rating=K.map(function(){return -1});
+var acc=0, t0=0, running=false, stopped=false, iv=null;
+
+var $=function(i){return document.getElementById(i)};
+function pts(n){return n+(n===1?" Punkt":" Punkte")}
+function fmt(ms){var s=Math.floor(ms/1000);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function elapsed(){return acc+(running?performance.now()-t0:0)}
+
+var box=$("criteria");
+K.forEach(function(k,i){
+ var c=document.createElement("div");c.className="crit";
+ var h=document.createElement("h2");h.textContent=k.n;
+ var p=document.createElement("p");p.textContent=k.d;
+ var b=document.createElement("div");b.className="btns";
+ LV.forEach(function(l,j){
+  var x=document.createElement("button");x.className="lvl "+l[1];x.type="button";
+  x.setAttribute("aria-pressed","false");
+  x.appendChild(document.createTextNode(l[0]));
+  var sm=document.createElement("small");sm.textContent=pts(k.p[j]);x.appendChild(sm);
+  x.onclick=function(){rating[i]=rating[i]===j?-1:j;paint();if(stopped)showFb()};
+  b.appendChild(x);
+ });
+ c.appendChild(h);c.appendChild(p);c.appendChild(b);box.appendChild(c);
+});
+function paint(){
+ var cs=box.children;
+ for(var i=0;i<cs.length;i++){
+  var bs=cs[i].querySelectorAll(".lvl");
+  for(var j=0;j<3;j++){var on=rating[i]===j;bs[j].classList.toggle("sel",on);bs[j].setAttribute("aria-pressed",on)}
+ }
+}
+function clock(){
+ var e=elapsed(),el=$("clock"),s=e/1000,st=$("state");
+ el.textContent=fmt(e);
+ var cls,txt;
+ if(s<LO){cls="under";txt=running?"Noch unter der Zielzeit":(stopped?"Unter der Zielzeit":"Bereit")}
+ else if(s<HI+1){cls="in";txt="In der Zielzeit"}
+ else{cls="over";txt="Über der Zielzeit"}
+ if(!running&&!stopped&&e===0){cls="under";txt="Bereit"}
+ el.className=cls;st.textContent=txt;
+}
+function zeitStatus(s){return s<LO?"unter der Zielzeit":(s<HI+1?"in der Zielzeit":"über der Zielzeit")}
+$("start").onclick=function(){
+ if(running)return;
+ running=true;stopped=false;t0=performance.now();
+ $("start").disabled=true;$("stop").disabled=false;
+ $("feedback").classList.remove("show");
+ iv=setInterval(clock,100);clock();
+};
+$("stop").onclick=function(){
+ if(!running)return;
+ acc+=performance.now()-t0;running=false;stopped=true;clearInterval(iv);
+ $("start").disabled=false;$("stop").disabled=true;
+ clock();showFb();
+};
+
+function build(){
+ var gut=[],next=[],sum=0;
+ K.forEach(function(k,i){
+  var r=rating[i];
+  if(r===0){gut.push(k.n+": "+k.s[0]);sum+=k.p[0]}
+  else if(r===1){next.push(k.n+": "+k.s[1]);sum+=k.p[1]}
+  else if(r===2){next.push(k.n+": "+k.s[2])}
+  else next.push(k.n+": nicht bewertet");
+ });
+ var e=elapsed(),s=e/1000;
+ return {gut:gut,next:next,
+  zeit:"Redezeit: "+fmt(e)+" Minuten ("+zeitStatus(s)+", Zielzeit 5–7 Minuten)",
+  punkte:"Punkte: "+sum+" von "+MAXP+" Punkten"};
+}
+function toText(f){
+ var o=["Das ist dir gelungen"];
+ if(f.gut.length)f.gut.forEach(function(x){o.push("- "+x)});else o.push("- Noch kein Kriterium als gelungen bewertet.");
+ o.push("","Dein nächster Schritt");
+ if(f.next.length)f.next.forEach(function(x){o.push("- "+x)});else o.push("- Alle Kriterien sind gelungen.");
+ o.push("",f.zeit,f.punkte);
+ return o.join("\n");
+}
+function showFb(){
+ var f=build(),t=$("fbText");t.textContent="";
+ function sec(title,items,empty){
+  var h=document.createElement("h2");h.textContent=title;t.appendChild(h);
+  var u=document.createElement("ul");
+  if(!items.length)items=[empty];
+  items.forEach(function(x){var li=document.createElement("li");
+   var m=x.indexOf(": ");
+   if(m>0&&x!==empty){var b=document.createElement("strong");b.textContent=x.slice(0,m+1);li.appendChild(b);li.appendChild(document.createTextNode(" "+x.slice(m+2)))}
+   else li.textContent=x;
+   u.appendChild(li)});
+  t.appendChild(u);
+ }
+ sec("Das ist dir gelungen",f.gut,"Noch kein Kriterium als gelungen bewertet.");
+ sec("Dein nächster Schritt",f.next,"Alle Kriterien sind gelungen.");
+ var m=document.createElement("div");m.className="meta";
+ [f.zeit,f.punkte].forEach(function(x){var p=document.createElement("p");p.textContent=x;m.appendChild(p)});
+ t.appendChild(m);
+ $("feedback").classList.add("show");
+ $("feedback").dataset.text=toText(f);
+ if(!running)$("feedback").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("copy").onclick=function(){
+ var txt=$("feedback").dataset.text||"",b=$("copy");
+ function ok(){b.textContent="Kopiert";setTimeout(function(){b.textContent="Kopieren"},1800)}
+ function fb(){
+  var a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";
+  document.body.appendChild(a);a.select();
+  try{document.execCommand("copy");ok()}catch(e){b.textContent="Nicht möglich"}
+  document.body.removeChild(a);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fb);else fb();
+};
+$("print").onclick=function(){window.print()};
+$("next").onclick=function(){
+ clearInterval(iv);acc=0;running=false;stopped=false;t0=0;
+ rating=K.map(function(){return -1});
+ $("start").disabled=false;$("stop").disabled=true;
+ $("feedback").classList.remove("show");$("fbText").textContent="";$("feedback").dataset.text="";
+ paint();clock();window.scrollTo({top:0,behavior:"smooth"});
+};
+paint();clock();
+})();
+</script>
+</body>
+</html>
